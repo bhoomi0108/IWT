@@ -1,0 +1,173 @@
+
+
+/* Universal selector */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Element selector: typography basics */
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;            /* px */
+  line-height: 1.6;
+  color: #1f2a44;             /* hex color */
+  background-color: #eef2f8;
+}
+
+/* Group selector */
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2rem;            /* rem */
+  text-align: center;
+  letter-spacing: 0.05em;     /* em */
+  padding: 1.2rem 0 0.4rem;
+}
+
+p { font-size: 1rem; }
+
+/* ----- Header & nav (ID + descendant + child selectors) ----- */
+#site-header {
+  background-color: rgb(31, 42, 68);          /* rgb color */
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 4%;                            /* % unit */
+}
+
+#site-header .logo {
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+  font-style: italic;
+  letter-spacing: 2px;
+  color: #f2a93b;
+}
+
+#site-header > nav ul {                        /* child + descendant */
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  padding: 6px 2px;
+}
+
+/* Pseudo-class */
+nav a:hover {
+  color: #f2a93b;
+  border-bottom: 2px solid #f2a93b;
+}
+
+/* ----- Product cards (class selectors) ----- */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px 4% 30px;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid hsl(220, 30%, 85%);        /* hsl color */
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card .swatch {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  padding: 12px 16px 0;
+}
+
+.card p {
+  padding: 4px 16px;
+  color: #4a5675;
+  font-size: 0.92rem;
+}
+
+.price {
+  display: block;
+  padding: 6px 16px 14px;
+  font-weight: bold;
+  font-size: 1.15rem;
+  color: #b3541e;
+}
+
+/* Adjacent sibling selector */
+.card h3 + p {
+  font-style: italic;
+}
+
+/* Pseudo-class */
+.card:hover {
+  border-color: #f2a93b;
+  box-shadow: 0 4px 14px rgba(31, 42, 68, 0.25);   /* rgba color */
+}
+
+/* Pseudo-element */
+.price::before {
+  content: "Price: ";
+  font-weight: normal;
+  font-size: 0.8rem;
+  color: #4a5675;
+}
+
+/* Attribute selector */
+a[href^="#"] {
+  font-weight: bold;
+}
+
+/* ----- Footer ----- */
+footer {
+  background-color: #1f2a44;
+  color: #dfe6f3;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 30px;
+  padding: 30px 4%;
+}
+
+footer h3 {
+  color: #f2a93b;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+footer li {
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.copyright {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 14px;
+}
+
+/* Print: keep everything filled, no gaps */
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threadwork – Clothing Store</title>
+
+  <!-- 1) EXTERNAL CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 2) INTERNAL CSS -->
+  <style>
+    /* Hero section (ID selector) */
+    #hero {
+      background-color: #2e4a7d;
+      color: white;
+      text-align: center;
+      padding: 8vh 6%;                     /* vh unit */
+    }
+    #hero h1 {
+      font-size: 4vw;                      /* vw unit */
+      min-width: 0;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    #hero p {
+      max-width: 60ch;
+      margin: 12px auto 18px;
+      font-size: 1.15rem;
+      word-spacing: 3px;
+    }
+    .btn {
+      display: inline-block;
+      background-color: orange;            /* named color */
+      color: #1f2a44;
+      padding: 10px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .btn:hover { background-color: gold; }
+
+    /* Category strip */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .categories div {
+      padding: 26px 10px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: white;
+    }
+    
+    /* Sale band */
+    .sale {
+      background-color: #f2a93b;
+      color: #1f2a44;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      padding: 30px 4%;
+    }
+    .sale h2 { text-align: left; padding: 0 0 8px; font-size: 2.2rem; }
+    .sale p:first-of-type::first-letter {   /* pseudo-element */
+      font-size: 2.4em;
+      font-weight: bold;
+      float: left;
+      line-height: 1;
+      margin-right: 6px;
+    }
+    .sale p { text-align: justify; text-indent: 1.5em; }
+    .sale ul { padding-left: 1.2rem; }
+    .sale li { text-decoration: underline; margin-bottom: 4px; }
+    .sale li:nth-child(even) { text-decoration: line-through; }
+    .sale li:last-child { text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+
+<body>
+
+  <header id="site-header">
+    <div class="logo">Threadwork</div>
+    <nav>
+      <ul>
+        <li><a href="#men">Men</a></li>
+        <li><a href="#women">Women</a></li>
+        <li><a href="#kids">Kids</a></li>
+        <li><a href="#sale">Sale</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <h1>Wear the season</h1>
+    <p>Everyday clothing made from soft cotton, sturdy denim and warm wool, cut to fit real life.</p>
+    <a class="btn" href="#new">Shop new arrivals</a>
+  </section>
+
+  <section class="categories">
+    <div id="men">Men</div>
+    <div id="women">Women</div>
+    <div id="kids">Kids</div>
+    <div id="acc">Accessories</div>
+  </section>
+
+  <h2 id="new">New Arrivals</h2>
+
+  <section class="products">
+    <article class="card">
+      <div class="swatch" style="background-color: #cfe0f7;">👕</div>
+      <h3>Classic Cotton Tee</h3>
+      <p>Breathable, pre-washed and available in six colours.</p>
+      <span class="price">₹499</span>
+    </article>
+    <article class="card">
+      <div class="swatch" style="background-color: #ffe3b8;">👖</div>
+      <h3>Straight-fit Jeans</h3>
+      <p>Mid-rise denim with a little stretch for comfort.</p>
+      <span class="price">₹1,599</span>
+    </article>
+    <article class="card">
+      <div class="swatch" style="background-color: #d6f0e8;"><img src=</div>
+      <h3>Wool Blend Jacket</h3>
+      <p>Light but warm, ideal for cold Punjab mornings.</p>
+      <span class="price">₹2,999</span>
+    </article>
+    <article class="card">
+      <div class="swatch" style="background-color: #ecdcf7;">👗</div>
+      <h3>Floral Summer Dress</h3>
+      <p>Flowy knee-length dress in soft rayon.</p>
+      <span class="price">₹1,299</span>
+    </article>
+    <article class="card">
+      <div class="swatch" style="background-color: #ffd6d6;">🧣</div>
+      <h3>Knit Winter Scarf</h3>
+      <p>Chunky knit scarf with fringed edges.</p>
+      <span class="price">₹399</span>
+    </article>
+    <article class="card">
+      <div class="swatch" style="background-color: #e0e0e0;">👟</div>
+      <h3>Canvas Sneakers</h3>
+      <p>Lightweight everyday shoes with cushioned soles.</p>
+      <span class="price">₹1,199</span>
+    </article>
+  </section>
+
+  <section class="sale" id="sale">
+    <div>
+      <h2>Winter Sale: up to 50% off</h2>
+      <p>Our biggest sale of the year is here. Stock up on jackets, sweaters and jeans before the cold sets in. Every order ships free above ₹999 and returns are accepted within thirty days.</p>
+      <p style="color: #7a1f1f; font-weight: bold; margin-top: 10px;">Ends Sunday at midnight, so do not wait!</p>
+    </div>
+    <div>
+      <h2>Why shop with us</h2>
+      <ul>
+        <li>Free shipping above ₹999</li>
+        <li>Old price: ₹3,999</li>
+        <li>Easy 30-day returns</li>
+        <li>Secure payments</li>
+        <li>Sizes from XS to 4XL</li>
+        <li>Now only ₹1,999</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <h3>About Threadwork</h3>
+      <p>A small clothing store built for students, families and everyone who likes simple, comfortable style.</p>
+    </div>
+    <div>
+      <h3>Help</h3>
+      <ul>
+        <li>Size guide</li>
+        <li>Shipping</li>
+        <li>Returns</li>
+        <li>Contact us</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Follow</h3>
+      <ul>
+        <li>Instagram</li>
+        <li>Facebook</li>
+        <li>YouTube</li>
+        <li>Pinterest</li>
+      </ul>
+    </div>
+    <p class="copyright">© 2026 Threadwork. All rights reserved.</p>
+  </footer>
+
+</body>
+</html> 
