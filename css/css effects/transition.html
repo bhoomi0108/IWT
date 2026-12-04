@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                background-color:teal;
+            }
+            .container {
+                display: flex;
+                background-color:maroon;
+                width:430px;
+                flex-direction: row;
+                height: 600px;
+                flex-wrap: wrap;
+            }
+            .item {
+                background-color:red;
+                color:yellow;
+                width: 100px;
+                margin: 10px;
+                height: 100px;
+                padding: 10px;
+            }
+            .box1:hover {
+                transform: rotate(25deg);
+            }
+            .box2:hover {
+                transform: rotate(-25deg);
+            }
+            .box3:hover {
+                transform: rotateZ(25deg);
+            }
+            .box4:hover {
+                transform: scale(1.5);
+            }
+            .box5:hover {
+                transform: scale(0.5);
+            }
+            .box6:hover {
+                transform: scale(2);
+            }
+            .box7:hover {
+                transform: skew(20deg);
+            }
+            .box8:hover {
+                transform: skew(-10deg);
+            }
+            .box9:hover {
+                transform: skew(-10deg);
+            }
+            .box10:hover {
+                transform: translateX(10px);
+            }
+            .box11:hover {
+                transform: translateY(10px);
+            }
+            .box12:hover {
+                transform: translateZ(10px) rotate(30deg) scale(1.5);
+            }
+
+        </style>
+
+    </head>
+    <body>
+        <div class="container">
+        <div class="item box1">1</div>
+        <div class="item box2">2</div>
+        <div class="item box3">3</div>
+        <div class="item box4">4</div>
+        <div class="item box5">5</div>
+        <div class="item box6">6</div>
+        <div class="item box7">7</div>
+        <div class="item box8">8</div>
+        <div class="item box9">9</div>
+        <div class="item box10">10</div>
+        <div class="item box11">11</div>
+        <div class="item box12">12</div>
+        </div>
+    </body>
+</html>
