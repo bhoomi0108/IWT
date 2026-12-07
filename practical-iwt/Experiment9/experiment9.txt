@@ -1,0 +1,36 @@
+EXPERIMENT NO. 9
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Student Portal Page with UI/UX Principles
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To create a college/student portal webpage with a well-organised navigation
+  menu, structured sections, buttons, forms and feedback messages applying
+  basic UI/UX principles.
+
+THEORY:
+  Good UI/UX follows consistency (same colours, fonts and layout), clarity,
+  visual hierarchy, simple navigation, and feedback to the user. Feedback
+  messages (success, error, warning) tell users the result of their action.
+
+TAGS / PROPERTIES USED:
+  Navigation menu, sections, buttons, forms, alert messages, consistent
+  styling
+
+PROCEDURE:
+  1. Create portal.html with a header and navigation menu (Home, Courses,
+     Results, Contact).
+  2. Divide content into clear sections with headings.
+  3. Add buttons (Login, Submit) with consistent style.
+  4. Add a feedback/contact form and a message area (e.g. "Submitted
+     successfully").
+  5. Use consistent colours, fonts and spacing.
+  6. Check that the menu is easy to follow on every section.
+
+EXPECTED OUTPUT:
+  - A student portal with a clear menu, organised sections, styled buttons, a
+    form and a feedback message.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Theory - Skincare</title>
+
+<style>
+/* GENERAL STYLING */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FAF8F2;
+    color: #443F38;
+    line-height: 1.35;
+}
+
+img { display: block; max-width: 100%; background: #DCE6D5; }
+
+/* HEADER */
+header {
+    background: #E5EBDD;
+    padding: 10px 4%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav { display: flex; justify-content: space-between; align-items: center; }
+nav h1 { color: #52654B; letter-spacing: 3px; font-size: 20px; }
+nav ul { display: flex; list-style: none; gap: 18px; }
+
+nav a {
+    text-decoration: none;
+    color: #443F38;
+    font-weight: bold;
+    font-size: 13px;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+nav a:hover { color: #8A9B78; border-bottom-color: #8A9B78; }
+nav a:active { color: #B47B5D; }
+
+/* HERO */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 4%;
+    background: #F0F2E9;
+}
+.hero-content { flex: 1; }
+.hero h2 { font-size: 30px; line-height: 1.1; color: #52654B; margin: 5px 0 8px; }
+.hero p { font-size: 13px; line-height: 1.45; }
+.tagline { color: #A47B55; font-size: 10px; font-weight: bold; letter-spacing: 2.5px; }
+
+.hero-img { flex: 1; overflow: hidden; border-radius: 10px; }
+.hero-img img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+.hero-img:hover img { transform: scale(1.04); }
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    background: #647A59;
+    color: white;
+    text-decoration: none;
+    padding: 8px 18px;
+    margin-top: 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn:hover { background: #40553A; transform: translateY(-2px); }
+
+/* INTRODUCTION */
+.intro { text-align: center; padding: 14px 6%; background: #E5EBDD; }
+.intro h2 { color: #52654B; margin-bottom: 5px; font-size: 17px; }
+.intro h2::before { content: "✦ "; color: #A47B55; }
+.intro h2::after { content: " ✦"; color: #A47B55; }
+.intro p { font-size: 13px; line-height: 1.45; max-width: 720px; margin: 0 auto; }
+
+/* CATEGORIES */
+.categories { padding: 16px 4%; text-align: center; }
+.categories h2, .products h2, .why h2 { color: #52654B; margin-bottom: 10px; font-size: 17px; }
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+.category {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: #EAF0E5;
+    padding: 11px 8px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.category:hover { background: #DCE6D5; transform: translateY(-3px); }
+.category .icon { font-size: 20px; display: block; margin-bottom: 3px; }
+.category h3 { color: #52654B; font-size: 14px; }
+.category p { font-size: 11px; margin-top: 2px; }
+
+/* PRODUCTS */
+.products { padding: 16px 4%; text-align: center; background: #F0F2E9; }
+.products .subtitle { margin: -6px 0 10px; color: #766E62; font-size: 12px; }
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+.product {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+    transition: transform 0.4s;
+}
+.product:hover img { transform: scale(1.04); }
+
+.product h3 { color: #52654B; margin: 6px 0 3px; font-size: 14px; }
+.product p { font-size: 11px; line-height: 1.35; flex: 1; }
+.product h4 { color: #A47B55; margin: 5px 0; font-size: 14px; }
+
+.product::before {
+    content: "GLOW PICK";
+    position: absolute;
+    top: 13px; left: 13px;
+    background: #647A59;
+    color: white;
+    padding: 2px 5px;
+    font-size: 8px;
+    border-radius: 3px;
+    z-index: 1;
+}
+.product::after {
+    content: "✦";
+    position: absolute;
+    right: 13px; top: 9px;
+    color: white;
+    font-size: 16px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.product button {
+    width: 100%;
+    background: #647A59;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.product button:hover { background: #40553A; }
+.product button:active { transform: scale(0.96); }
+
+/* WHY US */
+.why { padding: 16px 4%; text-align: center; }
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.feature { background: #EAF0E5; padding: 11px 10px; border-radius: 8px; }
+.feature h3 { color: #52654B; margin-bottom: 3px; font-size: 14px; }
+.feature p { font-size: 12px; line-height: 1.35; }
+
+/* OFFER & NEWSLETTER SIDE-BY-SIDE */
+.bottom-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* OFFER */
+.offer {
+    background: #52654B;
+    color: white;
+    text-align: center;
+    padding: 16px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.offer h2 { margin-bottom: 4px; font-size: 16px; }
+.offer p { font-size: 12px; line-height: 1.35; }
+.offer p::first-letter { font-size: 16px; color: #E5D3AE; font-weight: bold; }
+.offer .btn { background: #E5D3AE; color: #384A34; margin-top: 8px; }
+.offer .btn:hover { background: white; }
+
+/* NEWSLETTER */
+.contact {
+    text-align: center;
+    background: #E5EBDD;
+    padding: 16px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.contact h2 { color: #52654B; margin-bottom: 4px; font-size: 16px; }
+.contact p { margin-bottom: 8px; font-size: 12px; }
+.contact form { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+
+.contact input {
+    padding: 6px 10px;
+    width: 210px;
+    max-width: 100%;
+    border: 1px solid #A5B69A;
+    border-radius: 5px;
+    font-size: 12px;
+}
+.contact input:focus { border: 2px solid #647A59; background: white; }
+.contact input:required { border-left: 4px solid #A47B55; }
+.contact input::placeholder { color: #6F7668; font-style: italic; }
+
+.contact button {
+    padding: 6px 14px;
+    border: none;
+    background: #647A59;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.contact button:hover { background: #40553A; }
+
+/* FOOTER */
+footer { background: #384A34; color: white; text-align: center; padding: 12px 15px; line-height: 1.4; font-size: 11px; }
+footer h2 { letter-spacing: 3px; font-size: 15px; margin-bottom: 2px; }
+footer nav { justify-content: center; gap: 16px; margin: 4px 0; flex-wrap: wrap; }
+footer a { color: #E5D3AE; text-decoration: none; font-size: 11px; }
+footer a:hover { text-decoration: underline; }
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+    header { position: static; }
+    nav { flex-direction: column; gap: 8px; }
+    nav ul { flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    .hero { flex-direction: column; text-align: center; padding: 20px 4%; }
+    .hero-content, .hero-img { width: 100%; flex: none; }
+    .hero h2 { font-size: 26px; }
+    .hero-img img { height: 180px; }
+
+    .category-container,
+    .product-container { grid-template-columns: repeat(2, 1fr); }
+    .feature-container,
+    .bottom-banner { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 450px) {
+    .product-container { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <nav>
+        <h1>GLOW THEORY</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#products">Shop</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">YOUR DAILY SKINCARE RITUAL</p>
+        <h2>Healthy Skin<br>Starts Here.</h2>
+        <p>Discover everyday skincare essentials designed to make your routine simple, refreshing and enjoyable.</p>
+        <a href="#products" class="btn">EXPLORE PRODUCTS</a>
+    </div>
+
+    <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900" alt="Skincare collection">
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="intro" id="about">
+    <h2>Beauty Begins With Care</h2>
+    <p>At Glow Theory, we believe that skincare is more than a routine. It is a little moment of self-care. Explore our collection of everyday essentials and discover products that fit beautifully into your routine.</p>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+    <h2>SHOP BY CATEGORY</h2>
+
+    <div class="category-container">
+        <a href="#products" class="category">
+            <span class="icon">🧼</span>
+            <h3>01. Cleansers</h3>
+            <p>Start fresh every day</p>
+        </a>
+        <a href="#products" class="category">
+            <span class="icon">💧</span>
+            <h3>02. Serums</h3>
+            <p>Lightweight skin care</p>
+        </a>
+        <a href="#products" class="category">
+            <span class="icon">🌿</span>
+            <h3>03. Moisturizers</h3>
+            <p>Everyday hydration</p>
+        </a>
+        <a href="#products" class="category">
+            <span class="icon">☀️</span>
+            <h3>04. Sunscreens</h3>
+            <p>Daily sun protection</p>
+        </a>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+    <h2>OUR BESTSELLERS</h2>
+    <p class="subtitle">Discover the favourites from our collection</p>
+
+    <div class="product-container">
+
+        <div class="product">
+            <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=500" alt="Face cleanser">
+            </div>
+            <h3>Gentle Face Wash</h3>
+            <p>A refreshing daily cleanser for your skincare routine.</p>
+            <h4>₹399</h4>
+            <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=500" alt="Vitamin C serum">
+            </div>
+            <h3>Vitamin C Serum</h3>
+            <p>A lightweight serum for your everyday routine.</p>
+            <h4>₹599</h4>
+            <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <div class="thumb">
+                <img src="mosturizer.jpg" alt="Moisturizer">
+            </div>
+            <h3>Daily Moisturizer</h3>
+            <p>Keep your skincare routine simple with hydration.</p>
+            <h4>₹499</h4>
+            <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500" alt="Sunscreen">
+            </div>
+            <h3>Daily Sunscreen</h3>
+            <p>A lightweight addition to everyday sun care.</p>
+            <h4>₹449</h4>
+            <button type="button">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+    <h2>THE GLOW THEORY DIFFERENCE</h2>
+
+    <div class="feature-container">
+        <div class="feature">
+            <h3>✦ Simple Routine</h3>
+            <p>Easy-to-use essentials for everyday skincare.</p>
+        </div>
+        <div class="feature">
+            <h3>✦ Thoughtful Care</h3>
+            <p>Products selected with care and attention.</p>
+        </div>
+        <div class="feature">
+            <h3>✦ Everyday Essentials</h3>
+            <p>Find useful additions for your daily routine.</p>
+        </div>
+    </div>
+</section>
+
+<!-- OFFER & NEWSLETTER SIDE-BY-SIDE -->
+<div class="bottom-banner">
+    <section class="offer">
+        <h2>A LITTLE LOVE FOR YOUR SKIN!</h2>
+        <p>Explore our collection and find your new skincare favourites.</p>
+        <a href="#products" class="btn">SHOP THE COLLECTION</a>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>LET'S STAY CONNECTED</h2>
+        <p>Get the latest product updates and special offers.</p>
+
+        <form id="news-form">
+            <input type="email" placeholder="Enter your email address" aria-label="Email address" required>
+            <button type="submit">SUBSCRIBE</button>
+        </form>
+    </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <h2>GLOW THEORY</h2>
+    <p>Simple Care. Everyday Glow.</p>
+    <nav aria-label="Footer">
+        <a href="#home">Home</a>
+        <a href="#products">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <p>© 2026 Glow Theory. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

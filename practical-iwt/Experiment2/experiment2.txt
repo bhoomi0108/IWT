@@ -1,0 +1,37 @@
+EXPERIMENT NO. 2
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Personal Profile Page using Basic HTML5
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To create a basic HTML5 webpage for a personal profile demonstrating the
+  document structure, headings, paragraphs, text formatting, comments and
+  hyperlinks.
+
+THEORY:
+  An HTML5 document starts with <!DOCTYPE html> and contains <html>, <head>
+  and <body>. Headings (h1-h6) and paragraphs (p) structure text; <b>, <i>,
+  <u>, <strong>, <em> format text; <!-- --> adds comments; and the <a href>
+  tag creates hyperlinks.
+
+TAGS / PROPERTIES USED:
+  <!DOCTYPE>, <html>, <head>, <title>, <body>, <h1>-<h6>, <p>, <strong>, <em>,
+  <a>, <!-- -->
+
+PROCEDURE:
+  1. Create a file profile.html and write the DOCTYPE, html, head and body
+     tags.
+  2. Add <title> and <meta charset="UTF-8"> in the head.
+  3. Add headings and paragraphs for name, about me, education and hobbies.
+  4. Use <strong>, <em>, <mark>, <sub> and <sup> for text formatting.
+  5. Add comments to explain sections.
+  6. Add hyperlinks to an external site and to a section on the same page.
+  7. Open the file in a browser and verify.
+
+EXPECTED OUTPUT:
+  - A profile page with a title in the browser tab.
+  - Formatted headings, paragraphs and working hyperlinks.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

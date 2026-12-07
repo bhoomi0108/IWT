@@ -1,0 +1,41 @@
+EXPERIMENT NO. 1
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Client-Server Architecture and HTTP Requests/Responses
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To explain client-server architecture and observe HTTP requests and
+  responses using browser Developer Tools.
+
+THEORY:
+  In client-server architecture, the client (browser) sends an HTTP request to
+  a server, and the server returns an HTTP response containing a status code,
+  headers and the requested content (HTML, CSS, JS, images). Common methods
+  are GET and POST; common status codes are 200 (OK), 301 (redirect), 404 (not
+  found) and 500 (server error). Developer Tools (F12) has a Network tab that
+  records every request.
+
+TAGS / PROPERTIES USED:
+  Developer Tools, Network tab, Headers, Status codes, GET/POST,
+  Request/Response
+
+PROCEDURE:
+  1. Open a browser (Chrome/Edge) and press F12 to open Developer Tools.
+  2. Go to the Network tab and reload any website.
+  3. Click the first request (the HTML document) and view the Headers tab.
+  4. Note the request URL, method, status code, request headers and response
+     headers.
+  5. Open the Preview and Response tabs to see the content received.
+  6. Check other requests (CSS, JS, images) and note their type, size and
+     time.
+  7. Draw the client-server diagram showing request and response.
+
+EXPECTED OUTPUT:
+  - A diagram of client, internet and server.
+  - A table of observed values: URL, method (GET), status (200 OK), content-
+    type (text/html), size and load time.
+  - A list of the resources loaded by the page.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

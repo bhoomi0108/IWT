@@ -1,0 +1,35 @@
+EXPERIMENT NO. 13
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Product/Service Card using the CSS Box Model
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To design a product/service card layout using margins, padding, borders,
+  backgrounds, width, height and the CSS box-sizing property.
+
+THEORY:
+  Every element is a box made of content, padding, border and margin. With
+  box-sizing: content-box, width excludes padding and border; with border-box,
+  width includes them, which makes layouts easier to calculate. Also used:
+  border-radius, box-shadow and background properties.
+
+TAGS / PROPERTIES USED:
+  margin, padding, border, width, height, background, box-shadow, border-
+  radius, box-sizing
+
+PROCEDURE:
+  1. Create card.html with a <div class="card"> containing an image, title,
+     description and button.
+  2. In CSS, set width, height, margin and padding of the card.
+  3. Add border, border-radius and box-shadow.
+  4. Add background-color or a gradient.
+  5. Use * { box-sizing: border-box; } and compare it with content-box.
+  6. Create three cards to form a layout.
+
+EXPECTED OUTPUT:
+  - Three product cards with equal spacing, borders, shadows and consistent
+    size.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

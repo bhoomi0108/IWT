@@ -1,0 +1,36 @@
+EXPERIMENT NO. 11
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Inline, Internal and External CSS
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To create a webpage and style it using inline, internal and external CSS,
+  demonstrating selectors, colours, units, typography and basic text styling.
+
+THEORY:
+  CSS (Cascading Style Sheets) separates presentation from content. Inline CSS
+  uses the style attribute, internal CSS uses a <style> block in the head, and
+  external CSS uses a separate .css file linked with <link rel="stylesheet">.
+  Colours can be given as names, HEX, RGB or HSL; units include px, em, rem, %
+  and vw.
+
+TAGS / PROPERTIES USED:
+  style attribute, <style>, <link>, color, background-color, font-family,
+  font-size, text-align, units px/em/rem/%
+
+PROCEDURE:
+  1. Create style.css and a page index.html.
+  2. Link style.css using <link rel="stylesheet" href="style.css">.
+  3. Add an internal <style> block for a few elements.
+  4. Add inline style to one element.
+  5. Use colour, background-color, font-family, font-size (px, em, rem), text-
+     align, text-decoration, line-height and letter-spacing.
+  6. Observe which style wins when all three are applied to one element.
+
+EXPECTED OUTPUT:
+  - A styled page in which all three methods are visible; inline CSS overrides
+    internal, which overrides external.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

@@ -1,0 +1,35 @@
+EXPERIMENT NO. 18
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Web Page Layout using Bootstrap Grid and Utility Classes
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To develop a web page layout using the Bootstrap grid system and utility
+  classes.
+
+THEORY:
+  Bootstrap is a front-end framework. Its grid has 12 columns and responsive
+  breakpoints (sm, md, lg, xl, xxl). Structure: .container > .row > .col-*.
+  Utility classes handle spacing (m-, p-), text, colours, display and flex
+  without writing custom CSS.
+
+TAGS / PROPERTIES USED:
+  container, row, col-*, breakpoints, spacing utilities, text utilities, bg-*,
+  d-flex
+
+PROCEDURE:
+  1. Add the Bootstrap CSS (and JS bundle) CDN links to the page.
+  2. Create a .container with a .row and columns such as .col-12 .col-md-6
+     .col-lg-4.
+  3. Build a layout with header, sidebar (col-md-3) and content (col-md-9).
+  4. Use utilities: mt-3, p-4, text-center, bg-primary, text-white, d-flex,
+     justify-content-between.
+  5. Resize the browser to see the columns rearrange.
+
+EXPECTED OUTPUT:
+  - A responsive page layout whose columns stack on small screens and align in
+    a grid on larger screens.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

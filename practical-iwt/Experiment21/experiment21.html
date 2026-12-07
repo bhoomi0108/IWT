@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibrance 2026 - College Fest</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F7F0E8;
+    color: #30213D;
+    line-height: 1.32;
+    overflow-x: hidden;
+}
+
+.page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Navigation */
+
+header {
+    background: #30213D;
+    color: #F7F0E8;
+    padding: 9px 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+header h2 {
+    color: #D6B878;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+nav a:hover {
+    background: rgba(214,184,120,0.2);
+    color: #D6B878;
+}
+
+/* Hero Section */
+
+.hero {
+    background: linear-gradient(120deg,#30213D,#51465B);
+    color: white;
+    text-align: center;
+    padding: 16px 16px;
+    break-inside: avoid;
+}
+
+.hero h1 {
+    font-size: 30px;
+    color: #D6B878;
+    letter-spacing: 3px;
+    margin: 3px 0;
+}
+
+.hero p {
+    margin: 3px auto;
+    max-width: 780px;
+    font-size: 11px;
+}
+
+.hero-badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+}
+
+.hero-badges span {
+    background: rgba(247,240,232,0.12);
+    border: 1px solid rgba(214,184,120,0.55);
+    color: #F7F0E8;
+    padding: 3.5px 10px;
+    border-radius: 20px;
+    font-size: 9.8px;
+}
+
+.btn {
+    display: inline-block;
+    background: #D6B878;
+    color: #30213D;
+    padding: 6px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-top: 8px;
+    font-size: 10.8px;
+}
+
+/* Common Sections & Full-Width Headings */
+
+.section {
+    padding: 6px 3%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    color: #30213D;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1px;
+    break-after: avoid;
+}
+
+.section-title::before,
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #C9B9A8, #D6B878);
+}
+
+.section-title::after {
+    background: linear-gradient(90deg, #D6B878, #C9B9A8, transparent);
+}
+
+/* About Section */
+
+.intro-box {
+    background: white;
+    border: 1px solid #E2D6C8;
+    border-radius: 6px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    break-inside: avoid;
+}
+
+.intro {
+    text-align: center;
+    max-width: 960px;
+    margin: 0 auto;
+    color: #51465B;
+    font-size: 10.5px;
+}
+
+.pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.pillar-card {
+    background: #F7F0E8;
+    border-left: 3px solid #30213D;
+    border-radius: 5px;
+    padding: 7px 9px;
+}
+
+.pillar-card h3 {
+    color: #30213D;
+    font-size: 11.5px;
+    margin-bottom: 3px;
+}
+
+.pillar-card p {
+    color: #62576A;
+    font-size: 9.8px;
+    line-height: 1.3;
+}
+
+/* Events Section - Larger Photos */
+
+.event-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #E2D6C8;
+    display: flex;
+    flex-direction: column;
+    break-inside: avoid;
+}
+
+.event-card img {
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+    display: block;
+}
+
+.event-info {
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 5px;
+}
+
+.event-info h3 {
+    color: #51465B;
+    font-size: 11.8px;
+    margin: 1px 0 2px;
+}
+
+.event-info p {
+    font-size: 9.8px;
+    color: #62576A;
+    line-height: 1.3;
+}
+
+.date {
+    color: #A66A50;
+    font-weight: bold;
+    font-size: 9px;
+}
+
+.event-meta {
+    font-size: 9.2px;
+    color: #30213D;
+    background: #F7F0E8;
+    padding: 4px 7px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Festival Schedule */
+
+.schedule {
+    background: #EDE4DA;
+    padding: 10px 3%;
+    break-inside: avoid;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 6.5px 10px;
+    text-align: left;
+    border: 1px solid #D8CBBE;
+    font-size: 10.8px;
+}
+
+th {
+    background: #51465B;
+    color: white;
+}
+
+/* Highlights */
+
+.highlight {
+    background: #30213D;
+    color: white;
+    text-align: center;
+    padding: 13px 3%;
+    break-inside: avoid;
+}
+
+.highlight h2 {
+    color: #D6B878;
+    margin-bottom: 3px;
+    font-size: 16px;
+}
+
+.highlight p {
+    margin: 0 auto 8px;
+    font-size: 10.8px;
+}
+
+.highlight-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.h-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(214,184,120,0.4);
+    border-radius: 5px;
+    padding: 7px;
+}
+
+.h-stat b {
+    display: block;
+    font-size: 14px;
+    color: #D6B878;
+}
+
+.h-stat span {
+    font-size: 9.8px;
+    color: #F7F0E8;
+}
+
+/* Registration Form */
+
+.register-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 9px;
+    width: 100%;
+    align-items: stretch;
+    break-inside: avoid;
+}
+
+.registration {
+    background: white;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #E2D6C8;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.registration label {
+    display: block;
+    margin: 4px 0 2px;
+    font-weight: bold;
+    font-size: 10.2px;
+}
+
+.registration input,
+.registration select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #C9B9A8;
+    border-radius: 4px;
+    font-size: 10.2px;
+    background: white;
+}
+
+.registration button {
+    margin-top: 8px;
+    padding: 7px 16px;
+    background: #30213D;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 10.5px;
+}
+
+.registration button:hover {
+    background: #51465B;
+}
+
+.register-aside {
+    background: white;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #E2D6C8;
+    border-top: 3px solid #D6B878;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.register-aside h3 {
+    color: #30213D;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+}
+
+.register-aside p {
+    font-size: 10px;
+    color: #62576A;
+    margin-bottom: 5px;
+    line-height: 1.34;
+}
+
+.register-note {
+    background: #F7F0E8;
+    padding: 7px 9px;
+    border-radius: 5px;
+    border-left: 3px solid #51465B;
+    font-size: 10px;
+    color: #30213D;
+    line-height: 1.34;
+}
+
+/* Festival Guidelines */
+
+.guideline-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    break-inside: avoid;
+}
+
+.guideline-card {
+    background: white;
+    border: 1px solid #E2D6C8;
+    border-left: 3px solid #D6B878;
+    border-radius: 5px;
+    padding: 9px 10px;
+}
+
+.guideline-card h3 {
+    color: #30213D;
+    font-size: 11.5px;
+    margin-bottom: 3px;
+}
+
+.guideline-card p {
+    color: #62576A;
+    font-size: 9.8px;
+    line-height: 1.32;
+}
+
+/* Sponsors */
+
+.sponsors {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    break-inside: avoid;
+}
+
+.sponsor-card {
+    background: white;
+    border: 1px solid #E2D6C8;
+    border-top: 3px solid #51465B;
+    border-radius: 5px;
+    padding: 9px 10px;
+    text-align: center;
+}
+
+.sponsor-card strong {
+    display: block;
+    color: #30213D;
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+.sponsor-card span {
+    font-size: 9.6px;
+    color: #62576A;
+    line-height: 1.3;
+    display: block;
+}
+
+/* Footer */
+
+footer {
+    background: #30213D;
+    color: #F7F0E8;
+    text-align: center;
+    padding: 11px 3%;
+    break-inside: avoid;
+}
+
+footer h3 {
+    margin-bottom: 3px;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 2px 0;
+    font-size: 10px;
+}
+
+footer a {
+    color: #D6B878;
+    text-decoration: none;
+}
+
+footer span {
+    color: #D6B878;
+}
+
+/* Responsive Design */
+
+@media screen and (max-width: 900px) {
+    .pillars,
+    .guideline-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .register-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .event-container,
+    .highlight-stats,
+    .sponsors {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 520px) {
+    .pillars,
+    .event-container,
+    .guideline-container,
+    .highlight-stats,
+    .sponsors,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    nav a {
+        padding: 3px 6px;
+    }
+
+    th, td {
+        font-size: 9.5px;
+        padding: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header>
+    <h2>VIBRANCE 2026</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#register">Register</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <p>THE ANNUAL CULTURAL AND TECHNICAL FEST</p>
+    <h1>VIBRANCE 2026</h1>
+    <p>Where Talent Meets Creativity and Innovation!</p>
+    <p>12 - 14 December 2026 | College Campus</p>
+
+    <div class="hero-badges">
+        <span>Live Concerts &amp; Stage</span>
+        <span>Coding &amp; Tech Hackathons</span>
+        <span>Fine Arts &amp; Design</span>
+        <span>Cash Prizes &amp; Certificates</span>
+    </div>
+
+    <a href="#register" class="btn">Join The Celebration</a>
+</section>
+
+<section class="section" id="about">
+    <h2 class="section-title">Welcome to Vibrance</h2>
+
+    <div class="intro-box">
+        <p class="intro">
+            Vibrance is a three-day college festival filled with music,
+            creativity, technology and entertainment. It brings students
+            together to showcase their talents, discover new interests
+            and create unforgettable campus memories.
+        </p>
+
+        <div class="pillars">
+            <div class="pillar-card">
+                <h3>Cultural Stage</h3>
+                <p>Bands, dance crews, fashion runways and open-mic showcases bringing campus energy to life.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>Tech &amp; Innovation</h3>
+                <p>Coding sprints, UI/UX challenges and project demonstrations designed to test creativity.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>Campus Community</h3>
+                <p>Inter-department teams, food stalls and student clubs collaborating for a vibrant celebration.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>Awards &amp; Recognition</h3>
+                <p>Cash pools, winner trophies, partner goodies and merit certificates for top performers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="events">
+    <h2 class="section-title">Explore Our Events</h2>
+
+    <div class="event-container">
+
+        <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=600&q=70"
+                 alt="Live music concert" loading="lazy">
+            <div class="event-info">
+                <div>
+                    <span class="date">12 DECEMBER</span>
+                    <h3>Battle of Bands</h3>
+                    <p>Experience exciting live bands, original music and high-energy performances on the main stage.</p>
+                </div>
+                <div class="event-meta">Auditorium &bull; 2:00 PM &bull; Bands of 4-7</div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=70"
+                 alt="Art and painting competition" loading="lazy">
+            <div class="event-info">
+                <div>
+                    <span class="date">13 DECEMBER</span>
+                    <h3>Creative Canvas</h3>
+                    <p>Explore imagination through painting, sketching, illustration and artistic storytelling.</p>
+                </div>
+                <div class="event-meta">Art Studio &bull; 2:00 PM &bull; Solo / Duo</div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=70"
+                 alt="Students working with technology" loading="lazy">
+            <div class="event-info">
+                <div>
+                    <span class="date">13 DECEMBER</span>
+                    <h3>Tech Challenge</h3>
+                    <p>Showcase coding skills, rapid prototyping and practical problem-solving through technology.</p>
+                </div>
+                <div class="event-meta">Computer Lab &bull; 11:00 AM &bull; Teams of 2-4</div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=600&q=70"
+                 alt="Dance performance" loading="lazy">
+            <div class="event-info">
+                <div>
+                    <span class="date">14 DECEMBER</span>
+                    <h3>Dance Fiesta</h3>
+                    <p>Celebrate rhythm, choreography and stage energy across different dance styles.</p>
+                </div>
+                <div class="event-meta">Main Stage &bull; 3:30 PM &bull; Solo &amp; Group</div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600&q=70"
+                 alt="College celebration" loading="lazy">
+            <div class="event-info">
+                <div>
+                    <span class="date">14 DECEMBER</span>
+                    <h3>Fashion Showcase</h3>
+                    <p>Discover creative styling, themed walks, confidence and teamwork on the festival runway.</p>
+                </div>
+                <div class="event-meta">Main Stage &bull; 12:00 PM &bull; Teams of 6-10</div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=70"
+                 alt="Festival celebration" loading="lazy">
+            <div class="event-info">
+                <div>
+                    <span class="date">14 DECEMBER</span>
+                    <h3>Grand Finale</h3>
+                    <p>Close the celebration with prize distributions, special performances and memorable highlights.</p>
+                </div>
+                <div class="event-meta">Open Ground &bull; 5:00 PM &bull; Open to All</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section schedule" id="schedule">
+    <h2 class="section-title">Festival Schedule</h2>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Event</th>
+            <th>Time</th>
+            <th>Venue</th>
+        </tr>
+        <tr>
+            <td>12 Dec</td>
+            <td>Opening Ceremony</td>
+            <td>10:00 AM</td>
+            <td>Main Stage</td>
+        </tr>
+        <tr>
+            <td>12 Dec</td>
+            <td>Battle of Bands</td>
+            <td>02:00 PM</td>
+            <td>Auditorium</td>
+        </tr>
+        <tr>
+            <td>13 Dec</td>
+            <td>Tech Challenge</td>
+            <td>11:00 AM</td>
+            <td>Computer Lab</td>
+        </tr>
+        <tr>
+            <td>13 Dec</td>
+            <td>Creative Canvas</td>
+            <td>02:00 PM</td>
+            <td>Art Studio</td>
+        </tr>
+        <tr>
+            <td>14 Dec</td>
+            <td>Fashion Showcase</td>
+            <td>12:00 PM</td>
+            <td>Main Stage</td>
+        </tr>
+        <tr>
+            <td>14 Dec</td>
+            <td>Dance Fiesta</td>
+            <td>03:30 PM</td>
+            <td>Main Stage</td>
+        </tr>
+        <tr>
+            <td>14 Dec</td>
+            <td>Grand Finale</td>
+            <td>05:00 PM</td>
+            <td>Open Ground</td>
+        </tr>
+    </table>
+</section>
+
+<section class="highlight">
+    <h2>Three Days. Endless Memories.</h2>
+    <p>Music, creativity, competitions and unforgettable experiences across every corner of the campus!</p>
+
+    <div class="highlight-stats">
+        <div class="h-stat">
+            <b>3 Days</b>
+            <span>Non-Stop Fest Action</span>
+        </div>
+        <div class="h-stat">
+            <b>25+</b>
+            <span>Events &amp; Showcases</span>
+        </div>
+        <div class="h-stat">
+            <b>2,500+</b>
+            <span>Expected Participants</span>
+        </div>
+        <div class="h-stat">
+            <b>&#8377;1.5L+</b>
+            <span>Prizes &amp; Goodies</span>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="register">
+    <h2 class="section-title">Register for the Fest</h2>
+
+    <div class="register-grid">
+
+        <div class="registration">
+            <form>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-col">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="department">Department</label>
+                        <select id="department">
+                            <option value="">Select Department</option>
+                            <option>Computer Science</option>
+                            <option>Information Technology</option>
+                            <option>Electronics</option>
+                            <option>Mechanical</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-col">
+                        <label for="event">Choose Your Event</label>
+                        <select id="event">
+                            <option value="">Select Event</option>
+                            <option>Battle of Bands</option>
+                            <option>Creative Canvas</option>
+                            <option>Tech Challenge</option>
+                            <option>Dance Fiesta</option>
+                            <option>Fashion Showcase</option>
+                            <option>Grand Finale</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="team">Team Name / Notes (Optional)</label>
+                <input type="text" id="team" placeholder="Enter team name or additional notes">
+
+                <button type="submit">Submit Registration</button>
+            </form>
+        </div>
+
+        <aside class="register-aside">
+            <div>
+                <h3>Registration Desk Info</h3>
+                <p><strong>Reporting Time:</strong> Arrive at least 30 minutes before your scheduled event slot.</p>
+                <p><strong>ID Requirement:</strong> Carry a valid college ID card for entry and certificate issuance.</p>
+                <p><strong>Team Entries:</strong> Only one captain needs to submit the form for group events.</p>
+            </div>
+
+            <div class="register-note">
+                <strong>Need Help?</strong> Reach out to the Student Activities desk on campus for rulebooks and slot changes.
+            </div>
+        </aside>
+
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Festival Guidelines</h2>
+
+    <div class="guideline-container">
+        <div class="guideline-card">
+            <h3>01. Participation</h3>
+            <p>Register for preferred events and follow rules shared by coordinators.</p>
+        </div>
+
+        <div class="guideline-card">
+            <h3>02. Be On Time</h3>
+            <p>Reach the venue before your slot and keep your college ID ready.</p>
+        </div>
+
+        <div class="guideline-card">
+            <h3>03. Stage &amp; Lab Safety</h3>
+            <p>Follow equipment, prop and lab instructions given by volunteers.</p>
+        </div>
+
+        <div class="guideline-card">
+            <h3>04. Celebrate Responsibly</h3>
+            <p>Respect fellow participants and maintain campus cleanliness.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Our Event Partners</h2>
+
+    <div class="sponsors">
+        <div class="sponsor-card">
+            <strong>TECHVERSE</strong>
+            <span>Official Tech &amp; Hackathon Partner</span>
+        </div>
+
+        <div class="sponsor-card">
+            <strong>CREATIVE HUB</strong>
+            <span>Design &amp; Fine Arts Partner</span>
+        </div>
+
+        <div class="sponsor-card">
+            <strong>STUDENT ZONE</strong>
+            <span>Merchandise &amp; Stage Partner</span>
+        </div>
+
+        <div class="sponsor-card">
+            <strong>YOUTH CONNECT</strong>
+            <span>Community &amp; Media Partner</span>
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <h3><span>VIBRANCE 2026</span></h3>
+    <p>Department of Student Activities | College Campus</p>
+    <p>Email: <a href="mailto:events@college.edu">events@college.edu</a> | Contact: +91 98765 43210</p>
+    <p>Follow us for updates and announcements.</p>
+    <p><a href="#home">Back to Top</a> &bull; &copy; 2026 Vibrance. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+</body>
+</html>

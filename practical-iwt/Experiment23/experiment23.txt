@@ -1,0 +1,37 @@
+EXPERIMENT NO. 23
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Maintenance of a Deployed Website
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To maintain a deployed website by updating content, correcting broken links,
+  validating HTML and CSS, and verifying accessibility and responsive
+  behaviour across screen sizes.
+
+THEORY:
+  Website maintenance keeps content up to date and error-free. Tasks: updating
+  text/images, finding and fixing broken links, re-validating code, checking
+  accessibility (Lighthouse, WAVE) and verifying responsiveness. Changes are
+  pushed to the repository and GitHub Pages redeploys automatically.
+
+TAGS / PROPERTIES USED:
+  git commit/push, link checker, W3C validators, Lighthouse accessibility,
+  responsive testing
+
+PROCEDURE:
+  1. Edit the page content (news, dates, images) and commit the changes to the
+     repository.
+  2. Check every link (a link checker or manual testing) and correct broken
+     ones.
+  3. Validate the HTML and CSS using the W3C validators.
+  4. Run Lighthouse/WAVE for the accessibility check and fix the issues.
+  5. Test the live site on mobile, tablet and desktop sizes.
+  6. Record all changes in a maintenance log.
+
+EXPECTED OUTPUT:
+  - Updated live website with a maintenance log (change, reason, date) and a
+    clean validation/accessibility report.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

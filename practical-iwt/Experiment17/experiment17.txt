@@ -1,0 +1,34 @@
+EXPERIMENT NO. 17
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : CSS Transforms, Transitions and Animations
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To develop a website applying CSS transforms, transitions and keyframe
+  animations to images, buttons, cards and other interface elements.
+
+THEORY:
+  transform changes the shape or position of an element (translate, rotate,
+  scale, skew). transition animates a property change smoothly over a
+  duration. @keyframes with the animation property defines multi-step
+  animations (name, duration, timing-function, delay, iteration-count).
+
+TAGS / PROPERTIES USED:
+  transform, translate, rotate, scale, transition, @keyframes, animation
+
+PROCEDURE:
+  1. Create a page with images, buttons and cards.
+  2. Apply transform: scale() and rotate() on image :hover.
+  3. Add transition: all 0.3s ease to buttons and cards.
+  4. Define @keyframes (e.g. fadeIn, bounce, slide) and apply them with
+     animation.
+  5. Set animation-duration, delay and iteration-count.
+  6. Test in the browser.
+
+EXPECTED OUTPUT:
+  - Images zoom/rotate on hover, buttons change smoothly and elements animate
+    on page load.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

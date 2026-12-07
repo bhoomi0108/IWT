@@ -1,0 +1,35 @@
+EXPERIMENT NO. 15
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Responsive News Portal using Media Queries
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To create a responsive webpage for mobile, tablet and desktop using viewport
+  units, relative units, breakpoints and media queries.
+
+THEORY:
+  Responsive design adapts the layout to the screen size. The viewport meta
+  tag controls scaling on mobile. Relative units (%, em, rem, vw, vh) scale
+  with the screen, and media queries such as @media (max-width: 768px) apply
+  different CSS at breakpoints (about 480px, 768px and 1024px).
+
+TAGS / PROPERTIES USED:
+  viewport meta, %, rem, vw, vh, @media, breakpoints, max-width, min-width
+
+PROCEDURE:
+  1. Create news.html with header, navigation, main news articles and a
+     sidebar.
+  2. Add <meta name="viewport" content="width=device-width, initial-scale=1">.
+  3. Use relative units (%, rem, vw) for widths and fonts.
+  4. Design for mobile first with a single column.
+  5. Add media queries for tablet (2 columns) and desktop (3 columns with a
+     sidebar).
+  6. Test using the browser's device toolbar.
+
+EXPECTED OUTPUT:
+  - Mobile: one column; tablet: two columns; desktop: main content with
+    sidebar.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

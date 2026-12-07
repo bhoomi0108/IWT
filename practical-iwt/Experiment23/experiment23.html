@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOUNDTRACK | Feel Every Beat</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #101014;
+    color: #f5f0fa;
+    line-height: 1.4;
+}
+
+/* ONE-PAGE WRAPPER: stacks everything; sections stretch to fill the sheet */
+.sheet {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    flex: none;
+    background-color: #19171f;
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #302b38;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+.logo { font-size: 20px; font-weight: bold; color: #b9a2e8; letter-spacing: 2.5px; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; }
+nav a { color: #eee7f5; text-decoration: none; font-size: 13px; border-bottom: 2px solid transparent; padding: 2px; }
+nav a:hover { color: #f0a6a6; border-bottom-color: #f0a6a6; }
+
+/* STRETCHY SECTIONS */
+.block {
+    flex: 1 1 auto;
+    padding: 12px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.block.alt { background-color: #15131a; }
+
+.hero {
+    flex: 1.3 1 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: linear-gradient(110deg, #211b2c, #101014);
+    border-bottom: 1px solid #231f2d;
+}
+.hero-content { max-width: 600px; }
+.hero h1 { font-size: 36px; line-height: 1.1; margin: 4px 0 8px; }
+.hero h1 span { color: #b9a2e8; }
+.hero-text { color: #c2b9cc; margin-bottom: 12px; font-size: 13px; }
+.hero-image img { width: 120px; height: 120px; object-fit: cover; border-radius: 14px; border: 2px solid #b9a2e8; display: block; }
+
+.btn {
+    display: inline-block; padding: 8px 18px; background-color: #b9a2e8; color: #17121e;
+    text-decoration: none; border-radius: 20px; font-weight: bold; font-size: 12px;
+}
+.btn:hover { background-color: #f0a6a6; }
+
+.section-title { font-size: 18px; margin-bottom: 2px; }
+.section-subtitle { color: #a9a0b4; margin-bottom: 8px; font-size: 12px; }
+.tag { color: #e8c58b; font-size: 11px; font-weight: bold; letter-spacing: 0.8px; }
+
+.filter-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background-color: #1c1a22; padding: 5px 12px; border-radius: 8px; margin-bottom: 8px;
+    font-size: 12px; color: #dfd7ea;
+}
+.clear-btn {
+    background-color: #292431; color: #f0a6a6; border: 1px solid #38313e;
+    padding: 3px 10px; border-radius: 14px; font-size: 11px; cursor: pointer;
+}
+.clear-btn:hover { background-color: #38313e; }
+
+/* GRIDS */
+.music-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.music-card {
+    background-color: #1c1a22; padding: 9px; border-radius: 10px; border: 1px solid #292533;
+    cursor: pointer; transition: 0.2s;
+}
+.music-card:hover { transform: translateY(-2px); background-color: #292431; }
+.music-card.active { border-color: #b9a2e8; background-color: #262133; }
+.music-card img { width: 100%; height: 70px; object-fit: cover; border-radius: 7px; display: block; margin-bottom: 4px; }
+.music-card h3 { font-size: 14px; margin-top: 3px; }
+.music-card p { color: #aaa1b5; font-size: 11px; margin-top: 1px; }
+.card-bottom { display: flex; justify-content: space-between; margin-top: 5px; font-size: 11px; color: #b9a2e8; }
+
+/* EXPLORE BY MOOD (colours restored) */
+.mood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mood {
+    padding: 11px 12px; border-radius: 10px; text-align: center; font-size: 14px; font-weight: bold;
+    color: #f5f0fa; border: 2px solid transparent; cursor: pointer; transition: 0.2s;
+}
+.mood-chill { background-color: #40334e; }
+.mood-romantic { background-color: #54363e; }
+.mood-focus { background-color: #35434a; }
+.mood-energy { background-color: #51452f; }
+.mood:hover { transform: translateY(-1px); }
+.mood.selected { border-color: #b9a2e8; }
+
+
+.home-split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: stretch; }
+.featured {
+    background-color: #201c29; border-radius: 12px; border: 1px solid #2e283b;
+    display: flex; align-items: center; gap: 14px; padding: 12px;
+}
+.featured img { width: 100px; height: 100px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+.featured-content h3 { font-size: 17px; color: #e8c58b; margin: 2px 0 4px; }
+.featured-content p { color: #c2b9cc; margin-bottom: 8px; font-size: 12px; }
+
+.home-picks-box {
+    background-color: #1b1921; border-radius: 12px; border: 1px solid #2c2737; padding: 12px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+}
+.home-picks-box h3 { font-size: 15px; color: #f0a6a6; }
+.quick-pick-item {
+    display: flex; justify-content: space-between; align-items: center; background-color: #23202b;
+    padding: 7px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; border: 1px solid transparent;
+}
+.quick-pick-item:hover { background-color: #2c2736; }
+.quick-pick-item.active { border-color: #b9a2e8; }
+
+.playlist-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.playlist {
+    background-color: #211e28; padding: 10px 12px; border-left: 4px solid #b9a2e8;
+    border-radius: 8px; cursor: pointer; transition: 0.2s;
+}
+.playlist:hover { background-color: #292431; }
+.playlist.active { border-left-color: #e8c58b; background-color: #282233; }
+.playlist h3 { color: #f0a6a6; margin-bottom: 3px; font-size: 14px; }
+.playlist p { color: #bcb3c6; font-size: 12px; margin-bottom: 6px; }
+.playlist-footer { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+.preview-link { color: #b9a2e8; font-weight: bold; }
+
+
+
+
+/* RESPONSIVE (screen only, so print always keeps the full desktop layout) */
+@media screen and (max-width: 960px) {
+    .home-split { grid-template-columns: 1fr; }
+    .music-grid, .mood-grid, .playlist-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (max-width: 600px) {
+    header { flex-direction: column; gap: 8px; }
+    nav { justify-content: center; gap: 10px; }
+    .hero { flex-direction: column; text-align: center; }
+    .hero h1 { font-size: 28px; }
+    .music-grid, .mood-grid, .playlist-list { grid-template-columns: 1fr; }
+    .featured { flex-direction: column; text-align: center; }
+}
+
+</style>
+</head>
+
+<body>
+<div class="sheet">
+
+    <header id="top">
+        <a href="#top" class="logo">SOUNDTRACK.</a>
+        <nav aria-label="Main navigation">
+            <a href="#top">Home</a>
+            <a href="#trending">Trending</a>
+            <a href="#moods">Explore</a>
+            <a href="#playlists">Playlists</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="block hero">
+        <div class="hero-content">
+            <span class="tag">YOUR MUSIC. YOUR MOMENT.</span>
+            <h1>Feel Every <span>Beat.</span></h1>
+            <p class="hero-text">
+                Discover music that matches your mood. From peaceful evenings to unforgettable nights,
+                find the perfect soundtrack for every moment, all on one page.
+            </p>
+            <a href="#playlists" class="btn">Browse Playlists</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500"
+                 alt="Dreamy night sky representing peaceful music">
+        </div>
+    </div>
+
+    <!-- TRENDING -->
+    <section class="block" id="trending">
+        <h2 class="section-title">Trending Soundtracks</h2>
+        <p class="section-subtitle">The tracks everyone is listening to right now. Click any card for a synth preview.</p>
+
+        <div class="filter-bar">
+            <span id="filterLabel">Showing all moods (4 tracks)</span>
+            <button type="button" class="clear-btn" id="resetMoodBtn">Reset Mood</button>
+        </div>
+
+        <div class="music-grid" id="trendingGrid">
+            <div class="music-card">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500" alt="Colourful concert lights">
+                <span class="tag">TRENDING #01</span>
+                <h3>Midnight Energy</h3>
+                <p>Electronic &bull; 3:45 min &bull; High Energy</p>
+                <div class="card-bottom"><span>124 BPM</span><span>&#9654; Preview</span></div>
+            </div>
+            <div class="music-card">
+                <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500" alt="Singer performing on stage">
+                <span class="tag">TRENDING #02</span>
+                <h3>Lost in Melody</h3>
+                <p>Pop &bull; 4:10 min &bull; Romantic</p>
+                <div class="card-bottom"><span>98 BPM</span><span>&#9654; Preview</span></div>
+            </div>
+            <div class="music-card">
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=500" alt="Music recording studio">
+                <span class="tag">TRENDING #03</span>
+                <h3>Dreamy Nights</h3>
+                <p>Indie &bull; 3:28 min &bull; Chill Vibes</p>
+                <div class="card-bottom"><span>84 BPM</span><span>&#9654; Preview</span></div>
+            </div>
+            <div class="music-card">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500" alt="Live music festival">
+                <span class="tag">TRENDING #04</span>
+                <h3>Electric Soul</h3>
+                <p>Dance &bull; 3:56 min &bull; High Energy</p>
+                <div class="card-bottom"><span>128 BPM</span><span>&#9654; Preview</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOODS -->
+    <section class="block alt" id="moods">
+        <h2 class="section-title">Explore By Mood</h2>
+        <p class="section-subtitle">Click a mood to filter the trending tracks above.</p>
+        <div class="mood-grid" id="moodGrid">
+            <button type="button" class="mood mood-chill">&#9729; Chill Vibes</button>
+            <button type="button" class="mood mood-romantic">&#9825; Romantic</button>
+            <button type="button" class="mood mood-focus">&#9835; Focus Mode</button>
+            <button type="button" class="mood mood-energy">&#10022; High Energy</button>
+        </div>
+    </section>
+
+    <!-- FEATURED + QUICK PICKS -->
+    <section class="block">
+        <div class="home-split">
+            <div class="featured">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500"
+                     alt="Artist performing with a microphone">
+                <div class="featured-content">
+                    <span class="tag">FEATURED ALBUM &bull; EDITOR'S PICK</span>
+                    <h3>Echoes of Emotion</h3>
+                    <p>Soft melodies, warm rhythms, and calm evening sounds crafted for late-night listening and easy focus.</p>
+                    <a href="#playlists" class="btn">Browse Playlists</a>
+                </div>
+            </div>
+            <div class="home-picks-box">
+                <h3>Quick Mood Tones</h3>
+                <div class="quick-pick-item">
+                    <span>01. Late Night Thoughts</span><span class="tag">&#9654; 220 Hz</span>
+                </div>
+                <div class="quick-pick-item">
+                    <span>02. Golden Hour</span><span class="tag">&#9654; 247 Hz</span>
+                </div>
+                <div class="quick-pick-item">
+                    <span>03. Feel Good Energy</span><span class="tag">&#9654; 294 Hz</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLAYLISTS -->
+    <section class="block alt" id="playlists">
+        <h2 class="section-title">Popular Playlists</h2>
+        <p class="section-subtitle">Carefully selected collections for every occasion. Click a playlist to preview its tone.</p>
+        <div class="playlist-list">
+            <div class="playlist">
+                <h3>01. Late Night Thoughts</h3>
+                <p>Soft melodies for quiet nights and deep thoughts.</p>
+                <div class="playlist-footer"><span class="tag">12 TRACKS</span><span class="preview-link">&#9654; Synth Preview</span></div>
+            </div>
+            <div class="playlist">
+                <h3>02. Golden Hour</h3>
+                <p>Warm, relaxing songs for beautiful evenings.</p>
+                <div class="playlist-footer"><span class="tag">15 TRACKS</span><span class="preview-link">&#9654; Synth Preview</span></div>
+            </div>
+            <div class="playlist">
+                <h3>03. Feel Good Energy</h3>
+                <p>Positive beats to brighten up your day.</p>
+                <div class="playlist-footer"><span class="tag">18 TRACKS</span><span class="preview-link">&#9654; Synth Preview</span></div>
+            </div>
+            <div class="playlist">
+                <h3>04. Deep Focus Waves</h3>
+                <p>Clean instrumental grooves for calm concentration.</p>
+                <div class="playlist-footer"><span class="tag">14 TRACKS</span><span class="preview-link">&#9654; Synth Preview</span></div>
+            </div>
+            <div class="playlist">
+                <h3>05. Velvet Sunset</h3>
+                <p>Slow, warm tracks made for unwinding after dark.</p>
+                <div class="playlist-footer"><span class="tag">11 TRACKS</span><span class="preview-link">&#9654; Synth Preview</span></div>
+            </div>
+            <div class="playlist">
+                <h3>06. Neon Drive</h3>
+                <p>Crisp electronic pulses for night walks and workouts.</p>
+                <div class="playlist-footer"><span class="tag">16 TRACKS</span><span class="preview-link">&#9654; Synth Preview</span></div>
+            </div>
+        </div>
+    </section>
+
+
+</div>
+
+
+
+</body>
+</html>

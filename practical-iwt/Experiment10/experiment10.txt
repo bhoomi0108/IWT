@@ -1,0 +1,36 @@
+EXPERIMENT NO. 10
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Accessibility Improvements for the Student Webpage
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To improve the college/student webpage by implementing semantic elements,
+  meaningful labels, alternative text, accessible form controls, keyboard-
+  friendly navigation and other accessibility features.
+
+THEORY:
+  Web accessibility makes pages usable by people with visual, hearing, motor
+  or cognitive disabilities (WCAG guidelines). Techniques: semantic tags, alt
+  text, <label for>, ARIA attributes (aria-label, role), sufficient colour
+  contrast, visible focus outline, tabindex and a "skip to content" link.
+
+TAGS / PROPERTIES USED:
+  alt, <label for>, aria-label, role, tabindex, :focus, skip link, semantic
+  tags
+
+PROCEDURE:
+  1. Open the portal page from Experiment 9.
+  2. Replace generic <div> tags with semantic elements.
+  3. Add alt text to all images.
+  4. Connect every input with a <label for="id">.
+  5. Add aria-label to icon buttons and role to the navigation.
+  6. Add a "Skip to main content" link and keep a visible :focus style.
+  7. Navigate the page using only the Tab key and check the colour contrast.
+
+EXPECTED OUTPUT:
+  - A page that can be fully used with a keyboard and a screen reader, with
+    visible focus and readable contrast.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

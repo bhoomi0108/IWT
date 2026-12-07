@@ -1,0 +1,36 @@
+EXPERIMENT NO. 7
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Form Validation using HTML5 Attributes
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To enhance the student registration form by implementing HTML5 validation
+  using required, pattern, min, max, minlength, maxlength, email and other
+  attributes.
+
+THEORY:
+  HTML5 provides built-in client-side validation without JavaScript. required
+  forces input; pattern checks a regular expression; min/max limit numbers and
+  dates; minlength/maxlength limit text length; type="email", "url" and "tel"
+  check format. The browser shows an error message when validation fails.
+
+TAGS / PROPERTIES USED:
+  required, pattern, min, max, minlength, maxlength, type=email, type=number,
+  placeholder, title
+
+PROCEDURE:
+  1. Open the registration form from Experiment 6.
+  2. Add required to name, email and password.
+  3. Add minlength="8" to the password and maxlength to the name.
+  4. Add pattern="[0-9]{10}" to the mobile number with a title message.
+  5. Add type="email" and type="number" min="17" max="30" for age.
+  6. Add placeholder and autofocus.
+  7. Submit with invalid data and observe the error messages.
+
+EXPECTED OUTPUT:
+  - Submitting incorrect or empty data shows browser validation messages and
+    blocks submission.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

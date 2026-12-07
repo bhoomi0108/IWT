@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidden India | Explore Discover Experience</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* BASIC STYLING */
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5ecdf;
+    color: #17243c;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: Georgia, serif;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: #101d36;
+    padding: 10px 0;
+    border-bottom: 2px solid #c49a50;
+}
+
+.navbar-brand {
+    color: #c49a50 !important;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.05;
+}
+
+.brand-subtitle {
+    display: block;
+    font-size: 9px;
+    color: #e7d8bd;
+    letter-spacing: 2px;
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+    margin-top: 2px;
+}
+
+.navbar .nav-link {
+    color: #fffaf1 !important;
+    font-size: 12.5px;
+    margin: 0 7px;
+    padding: 4px 2px;
+}
+
+.navbar .nav-link:hover {
+    color: #c49a50 !important;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 295px;
+    background-image: linear-gradient(to right, rgba(16, 29, 54, 0.9) 35%, rgba(16, 29, 54, 0.45) 100%),
+                      url('https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    background-color: #101d36;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 34px 0;
+}
+
+.hero-label {
+    color: #c49a50;
+    letter-spacing: 3px;
+    font-size: 10.5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: 54px;
+    font-weight: bold;
+    margin: 8px 0;
+    line-height: 1.05;
+}
+
+.hero p {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #f4dfbd;
+    line-height: 1.4;
+    margin-bottom: 16px;
+}
+
+.gold-btn {
+    background-color: #c49a50;
+    color: #101d36;
+    border: 1px solid #c49a50;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 12.5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.gold-btn:hover {
+    background-color: #101d36;
+    color: white;
+}
+
+/* COMMON SECTIONS */
+.section-padding {
+    padding: 28px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.section-heading span {
+    color: #a75b3c;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+    margin-top: 2px;
+    font-weight: bold;
+}
+
+.heading-line {
+    width: 52px;
+    height: 2.5px;
+    background-color: #c49a50;
+    margin: 5px auto 0;
+}
+
+/* DESTINATIONS (PAGE 1 - LARGER PHOTOS) */
+.destination-card {
+    border: 1px solid #e6d7c1;
+    background-color: #fffaf1;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 2px 5px rgba(16, 29, 54, 0.06);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+}
+
+.destination-card .card-body {
+    padding: 11px 12px;
+}
+
+.destination-card h5 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #101d36;
+    margin-bottom: 2px;
+}
+
+.destination-card .place {
+    font-size: 10.5px;
+    color: #a75b3c;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.destination-card p {
+    font-size: 11.5px;
+    color: #5c564e;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+/* PAGE 2: CULTURE SPLIT CARDS */
+.culture-section {
+    background-color: #fffaf1;
+    padding: 22px 0;
+    border-top: 2px solid #c49a50;
+    border-bottom: 1px solid #e6d7c1;
+}
+
+.culture-tile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background-color: #f5ecdf;
+    border: 1px solid #e3d2b9;
+    border-radius: 6px;
+    padding: 8px 9px;
+    height: 100%;
+    overflow: hidden;
+}
+
+.culture-tile img {
+    width: 66px;
+    height: 66px;
+    min-width: 66px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 2px solid #c49a50;
+    display: block;
+}
+
+.culture-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.culture-tile h5 {
+    font-size: 13.5px;
+    font-weight: bold;
+    color: #101d36;
+    margin-bottom: 2px;
+    line-height: 1.2;
+}
+
+.culture-tile p {
+    font-size: 10.5px;
+    color: #57524b;
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* PAGE 2: FASCINATING FACTS */
+.facts-section {
+    background-color: #101d36;
+    color: white;
+    padding: 20px 0;
+}
+
+.facts-section .section-heading {
+    margin-bottom: 10px;
+}
+
+.facts-section .section-heading h2 {
+    color: #f5ecdf;
+    font-size: 23px;
+}
+
+.fact-box {
+    text-align: center;
+    padding: 3px 6px;
+    height: 100%;
+    border-right: 1px solid rgba(196, 154, 80, 0.45);
+}
+
+.fact-col:last-child .fact-box {
+    border-right: none;
+}
+
+.fact-number {
+    color: #c49a50;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.fact-box p {
+    font-size: 10.5px;
+    margin: 2px 0 0;
+    color: #eee1ce;
+}
+
+/* PAGE 2: REGIONAL HIGHLIGHTS */
+.spotlight-section {
+    padding: 24px 0;
+    background-color: #e9ddcb;
+    border-bottom: 1px solid #dccbb2;
+}
+
+.spotlight-photo-card {
+    background-color: #fffaf1;
+    border: 1px solid #e6d7c1;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 2px 6px rgba(16, 29, 54, 0.08);
+}
+
+.spotlight-photo-card img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    display: block;
+}
+
+.spotlight-photo-caption {
+    padding: 8px 11px;
+}
+
+.spotlight-photo-caption h5 {
+    font-size: 14px;
+    font-weight: bold;
+    color: #101d36;
+    margin-bottom: 2px;
+}
+
+.spotlight-photo-caption p {
+    font-size: 10.5px;
+    color: #5c564e;
+    margin: 0;
+    line-height: 1.32;
+}
+
+.region-grid-card {
+    background-color: #fffaf1;
+    border: 1px solid #e6d7c1;
+    border-top: 3px solid #c49a50;
+    border-radius: 6px;
+    padding: 10px 12px;
+    height: 100%;
+}
+
+.region-tag {
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #a75b3c;
+    display: block;
+    margin-bottom: 1px;
+}
+
+.region-grid-card h5 {
+    font-size: 14px;
+    font-weight: bold;
+    color: #101d36;
+    margin-bottom: 3px;
+}
+
+.region-grid-card p {
+    font-size: 10.5px;
+    color: #57524b;
+    margin: 0;
+    line-height: 1.34;
+}
+
+/* PAGE 2: NEWSLETTER */
+.newsletter {
+    background-color: #101d36;
+    padding: 18px 0;
+    color: white;
+    border-top: 2px solid #c49a50;
+}
+
+.newsletter h2 {
+    color: #c49a50;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.newsletter p {
+    font-size: 10.5px;
+    color: #e6d9c6;
+    margin: 0;
+}
+
+.newsletter .form-control {
+    border: none;
+    border-radius: 4px 0 0 4px;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.newsletter .btn {
+    background-color: #c49a50;
+    color: #101d36;
+    border-radius: 0 4px 4px 0;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 0 15px;
+}
+
+/* PAGE 2: FOOTER */
+footer {
+    background-color: #0b1529;
+    color: #e9ddcb;
+    padding: 22px 0 16px;
+}
+
+.footer-brand {
+    color: #c49a50;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+footer p {
+    font-size: 10px;
+    color: #c4b9a8;
+    line-height: 1.45;
+    margin: 0;
+}
+
+footer h5 {
+    color: #c49a50;
+    font-size: 13px;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+footer a {
+    color: #e9ddcb;
+    font-size: 10.5px;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 10px;
+    margin-bottom: 2px;
+}
+
+footer a:hover {
+    color: #c49a50;
+}
+
+.copyright {
+    border-top: 1px solid rgba(196, 154, 80, 0.45);
+    padding-top: 9px;
+    margin-top: 14px;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand navbar-dark">
+<div class="container">
+
+<a class="navbar-brand" href="#home">
+    Hidden India
+    <span class="brand-subtitle">EXPLORE • DISCOVER • EXPERIENCE</span>
+</a>
+
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+<li class="nav-item"><a class="nav-link" href="#culture">Culture</a></li>
+<li class="nav-item"><a class="nav-link" href="#facts">Facts</a></li>
+<li class="nav-item"><a class="nav-link" href="#spotlight">Highlights</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+
+<div class="hero-label">A LAND OF STORIES AND WONDERS</div>
+
+<h1>Hidden India</h1>
+
+<p>
+Discover the timeless beauty, vibrant traditions,<br>
+and architectural treasures of India.
+</p>
+
+<a href="#destinations" class="gold-btn">Explore India &rarr;</a>
+
+</div>
+</div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="section-padding" id="destinations">
+<div class="container">
+
+<div class="section-heading">
+<span>Places Worth Discovering</span>
+<h2>Iconic Destinations</h2>
+<div class="heading-line"></div>
+</div>
+
+<div class="row g-3">
+
+<div class="col-3">
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=600&q=80" alt="Taj Mahal in Agra">
+<div class="card-body">
+<h5>Taj Mahal</h5>
+<p class="place">Agra, Uttar Pradesh</p>
+<p>Ivory-white marble mausoleum and timeless symbol of love.</p>
+</div>
+</div>
+</div>
+
+<div class="col-3">
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=600&q=80" alt="Hawa Mahal in Jaipur">
+<div class="card-body">
+<h5>Hawa Mahal</h5>
+<p class="place">Jaipur, Rajasthan</p>
+<p>Pink sandstone palace facade with 953 breeze-catching windows.</p>
+</div>
+</div>
+</div>
+
+<div class="col-3">
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=600&q=80" alt="Gateway of India">
+<div class="card-body">
+<h5>Gateway of India</h5>
+<p class="place">Mumbai, Maharashtra</p>
+<p>Grand basalt arch monument overlooking the Arabian Sea.</p>
+</div>
+</div>
+</div>
+
+<div class="col-3">
+<div class="card destination-card">
+<img src="qutub minar.avif" alt="Qutub Minar in Delhi">
+<div class="card-body">
+<h5>Qutub Minar</h5>
+<p class="place">New Delhi</p>
+<p>Soaring 73-metre victory tower of intricate Indo-Islamic art.</p>
+</div>
+</div>
+</div>
+
+<div class="col-3">
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=600&q=80" alt="Golden Temple in Amritsar">
+<div class="card-body">
+<h5>Golden Temple</h5>
+<p class="place">Amritsar, Punjab</p>
+<p>Shimmering sanctuary of peace, devotion, and community service.</p>
+</div>
+</div>
+</div>
+
+<div class="col-3">
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=600&q=80" alt="Kerala backwaters">
+<div class="card-body">
+<h5>Kerala Backwaters</h5>
+<p class="place">Alleppey, Kerala</p>
+<p>Serene palm-fringed canals, lagoons, and wooden houseboats.</p>
+</div>
+</div>
+</div>
+
+<div class="col-3">
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1561359313-0639aad49ca6?auto=format&fit=crop&w=600&q=80" alt="Ghats of Varanasi">
+<div class="card-body">
+<h5>Varanasi Ghats</h5>
+<p class="place">Varanasi, Uttar Pradesh</p>
+<p>Sacred riverfront steps alive with evening lamps and chants.</p>
+</div>
+</div>
+</div>
+
+<div class="col-3">
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80" alt="Himalayan mountains in Ladakh">
+<div class="card-body">
+<h5>Ladakh</h5>
+<p class="place">Leh, Ladakh</p>
+<p>High-altitude passes, hilltop monasteries, and alpine lakes.</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PAGE 2: CULTURE -->
+<section class="culture-section" id="culture">
+<div class="container">
+
+<div class="section-heading">
+<span>Traditions That Unite Us</span>
+<h2>Discover Indian Culture</h2>
+<div class="heading-line"></div>
+</div>
+
+<div class="row g-2">
+
+<div class="col-3">
+<div class="culture-tile">
+<img src="https://images.unsplash.com/photo-1583309219338-a582f1f9ca6b?auto=format&fit=crop&w=400&q=80" alt="Indian festival celebration">
+<div class="culture-text">
+<h5>Festivals</h5>
+<p>Vibrant colours, music, and seasonal celebrations.</p>
+</div>
+</div>
+</div>
+
+<div class="col-3">
+<div class="culture-tile">
+<img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=400&q=80" alt="Indian classical dance performance">
+<div class="culture-text">
+<h5>Classical Dance</h5>
+<p>Storytelling through grace, rhythm, and mudras.</p>
+</div>
+</div>
+</div>
+
+<div class="col-3">
+<div class="culture-tile">
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=400&q=80" alt="Traditional Indian cuisine">
+<div class="culture-text">
+<h5>Cuisine</h5>
+<p>A rich tapestry of aromatic spices and flavours.</p>
+</div>
+</div>
+</div>
+
+<div class="col-3">
+<div class="culture-tile">
+<img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=400&q=80" alt="Traditional Indian handicrafts">
+<div class="culture-text">
+<h5>Handicrafts</h5>
+<p>Handloom textiles, pottery, and artisan crafts.</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PAGE 2: FACTS -->
+<section class="facts-section" id="facts">
+<div class="container">
+
+<div class="section-heading">
+<span>India at a Glance</span>
+<h2>Fascinating Facts</h2>
+<div class="heading-line"></div>
+</div>
+
+<div class="row g-0">
+
+<div class="col-2 fact-col">
+<div class="fact-box">
+<div class="fact-number">28</div>
+<p>States</p>
+</div>
+</div>
+
+<div class="col-2 fact-col">
+<div class="fact-box">
+<div class="fact-number">8</div>
+<p>Union Territories</p>
+</div>
+</div>
+
+<div class="col-2 fact-col">
+<div class="fact-box">
+<div class="fact-number">43</div>
+<p>UNESCO Heritage Sites</p>
+</div>
+</div>
+
+<div class="col-2 fact-col">
+<div class="fact-box">
+<div class="fact-number">22</div>
+<p>Scheduled Languages</p>
+</div>
+</div>
+
+<div class="col-2 fact-col">
+<div class="fact-box">
+<div class="fact-number">5,000+</div>
+<p>Years of Civilisation</p>
+</div>
+</div>
+
+<div class="col-2 fact-col">
+<div class="fact-box">
+<div class="fact-number">7,516 km</div>
+<p>Total Coastline</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PAGE 2: REGIONAL HIGHLIGHTS -->
+<section class="spotlight-section" id="spotlight">
+<div class="container">
+
+<div class="section-heading">
+<span>Beyond the Guidebook</span>
+<h2>Regional Highlights</h2>
+<div class="heading-line"></div>
+</div>
+
+<div class="row g-2 align-items-stretch">
+
+<div class="col-4">
+<div class="spotlight-photo-card">
+<img src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1000&q=85"
+alt="Traditional Indian temple architecture">
+<div class="spotlight-photo-caption">
+<h5>Sacred Architecture &amp; Craft</h5>
+<p>Carved stone shrines, stepwells, and living heritage towns across every region.</p>
+</div>
+</div>
+</div>
+
+<div class="col-8">
+<div class="row g-2 h-100">
+
+<div class="col-6">
+<div class="region-grid-card">
+<span class="region-tag">North &amp; Desert</span>
+<h5>Forts, Stepwells &amp; Dunes</h5>
+<p>Royal hill fortresses, geometric stepwells, and golden desert horizons across Rajasthan and Uttar Pradesh.</p>
+</div>
+</div>
+
+<div class="col-6">
+<div class="region-grid-card">
+<span class="region-tag">Himalayas &amp; Northeast</span>
+<h5>Passes &amp; Monasteries</h5>
+<p>High mountain passes, peaceful hilltop monasteries, and mist-wrapped valleys in the north and east.</p>
+</div>
+</div>
+
+<div class="col-6">
+<div class="region-grid-card">
+<span class="region-tag">West &amp; Coast</span>
+<h5>Seafronts &amp; Looms</h5>
+<p>Historic coastal arches, vibrant street bazaars, and intricate handloom weaving traditions.</p>
+</div>
+</div>
+
+<div class="col-6">
+<div class="region-grid-card">
+<span class="region-tag">South &amp; Backwaters</span>
+<h5>Temples &amp; Waterways</h5>
+<p>Ancient Dravidian temple complexes, spice-scented hills, and calm palm-fringed backwaters.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PAGE 2: NEWSLETTER -->
+<section class="newsletter" id="contact">
+<div class="container">
+<div class="row align-items-center g-2">
+
+<div class="col-6">
+<h2>Stay Connected</h2>
+<p>
+Subscribe for curated travel guides, hidden heritage stories, and seasonal highlights across India.
+</p>
+</div>
+
+<div class="col-6">
+<form class="input-group">
+<input type="email" class="form-control"
+placeholder="Enter your email address"
+aria-label="Email address" required>
+<button class="btn" type="button">Subscribe</button>
+</form>
+<p class="mt-1">Thank you for exploring Hidden India with us!</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PAGE 2: FOOTER -->
+<footer>
+<div class="container">
+
+<div class="row g-2 align-items-center">
+
+<div class="col-4">
+<div class="footer-brand">Hidden India</div>
+<p>
+Explore the timeless beauty of India's heritage, living traditions, and extraordinary destinations.
+</p>
+</div>
+
+<div class="col-4">
+<h5>Quick Links</h5>
+<a href="#home">Home</a>
+<a href="#destinations">Destinations</a>
+<a href="#culture">Culture</a>
+<a href="#facts">Facts</a>
+<a href="#spotlight">Highlights</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div class="col-4">
+<h5>Our Philosophy</h5>
+<p>
+Every monument holds a memory. Every tradition carries meaning. Every journey inspires wonder.
+</p>
+</div>
+
+</div>
+
+<div class="copyright">
+<p>
+&copy; 2026 Hidden India. All Rights Reserved. | Explore • Discover • Experience
+</p>
+</div>
+
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

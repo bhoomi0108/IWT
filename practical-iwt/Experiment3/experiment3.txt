@@ -1,0 +1,36 @@
+EXPERIMENT NO. 3
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Department Webpage using Semantic HTML5
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To build a department webpage using semantic HTML5 elements such as
+  <header>, <nav>, <section>, <article>, <aside> and <footer>.
+
+THEORY:
+  Semantic elements describe the meaning of their content, which improves
+  readability, SEO and accessibility compared with generic <div> tags.
+  <header> holds the heading area, <nav> the menu links, <section> a thematic
+  group, <article> self-contained content, <aside> side content and <footer>
+  the closing information.
+
+TAGS / PROPERTIES USED:
+  <header>, <nav>, <main>, <section>, <article>, <aside>, <footer>
+
+PROCEDURE:
+  1. Create department.html with the basic HTML5 structure.
+  2. Add <header> with the department name and logo.
+  3. Add <nav> with links to Home, Faculty, Courses and Contact.
+  4. Add <main> containing <section> blocks (About, Faculty) and <article>
+     blocks (news items).
+  5. Add <aside> for notices or quick links.
+  6. Add <footer> with copyright and contact details.
+  7. Test the page in a browser.
+
+EXPECTED OUTPUT:
+  - A department page divided into header, navigation, main content, sidebar
+    and footer.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

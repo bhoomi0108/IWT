@@ -1,0 +1,39 @@
+EXPERIMENT NO. 20
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Debugging and Validating HTML5 and CSS3
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To identify and correct misaligned elements, broken links and HTML/CSS
+  errors in a college website using browser Developer Tools, and to validate
+  the corrected code.
+
+THEORY:
+  Developer Tools allow inspecting the DOM, editing CSS live, viewing console
+  errors and checking the Network tab for 404 links. The W3C Markup Validator
+  and CSS Validator report syntax errors such as unclosed tags, missing alt
+  attributes, invalid attributes and wrong property names.
+
+TAGS / PROPERTIES USED:
+  Developer Tools (Elements, Console, Network), W3C HTML validator, W3C CSS
+  validator
+
+PROCEDURE:
+  1. Open the faulty website and press F12.
+  2. Use the Elements tab to inspect misaligned elements and test fixes in the
+     Styles pane.
+  3. Use the Console and Network tabs to find broken links (404) and missing
+     files.
+  4. Correct the HTML (unclosed tags, wrong paths, missing attributes) and the
+     CSS (typos, wrong selectors).
+  5. Validate the HTML at validator.w3.org and the CSS at jigsaw.w3.org/css-
+     validator.
+  6. Record the errors found and the fixes in a table.
+
+EXPECTED OUTPUT:
+  - A table of errors with their corrections and screenshots of the validators
+    showing no errors.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

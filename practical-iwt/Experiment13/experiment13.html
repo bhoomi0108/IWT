@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SOLE & STYLE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            font-family: Georgia, serif;
+            background-color: #f7eee5;
+            color: #482027;
+        }
+
+        .page {
+            width: 100%;
+            min-height: 297mm;
+            padding: 9mm 4mm;
+            margin: 0 auto;
+            background-color: #fffaf3;
+        }
+
+        /* HEADER */
+
+        .header {
+            background-color: #641c2b;
+            color: #fffaf3;
+            border: 2px solid #c69b70;
+            padding: 3mm 6mm;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .header p {
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin: 3px 0 0;
+        }
+
+        .nav {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            background-color: #f1dfcd;
+            border: 1px solid #c69b70;
+            text-align: center;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .intro-side {
+            width: 23%;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            line-height: 1.6;
+            color: #641c2b;
+            border: 1px solid #c69b70;
+            padding: 18px 5px;
+            background-color: #fffaf3;
+        }
+
+        .intro-content {
+            flex:1;
+            padding: 5px 12px;
+        }
+
+        .intro-label {
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #93666a;
+            margin: 0 0 5px;
+        }
+
+        .intro h2 {
+            font-size: 26px;
+            margin: 0 0 5px;
+            color: #641c2b;
+        }
+
+        .intro p {
+            font-size: 12px;
+            margin: 2px;
+            color: #674d43;
+        }
+
+        .intro-bottom {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #641c2b;
+            margin-top: 7px;
+        }
+
+        /* PRODUCT GRID */
+
+        .products {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 4mm;
+        }
+
+        .product-card {
+            background-color: #fdf5eb;
+            border: 2px solid #9b5960;
+            border-radius: 8px;
+            padding: 3mm;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 62mm;
+            object-fit: cover;
+            border: 1px solid #d5b49b;
+            border-radius: 5px;
+        }
+
+        .product-card h3 {
+            color: #641c2b;
+            font-size: 22px;
+            margin: 8px 0 4px;
+            letter-spacing: 1px;
+        }
+
+        .product-card p {
+            font-size: 13px;
+            color: #725c51;
+            margin: 3px 0;
+        }
+
+        /* PRODUCT PRICE AND LABELS */
+
+        .product-meta {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+
+        .product-tag {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            color: #641c2b;
+            background-color: #f1dfcd;
+            border: 1px solid #c69b70;
+            padding: 8px 6px;
+            letter-spacing: 0.7px;
+        }
+
+        .price {
+            font-size: 17px;
+            font-weight: bold;
+            color: #641c2b;
+            margin: 0;
+        }
+
+        .shop-button {
+            display: inline-block;
+            background-color: #641c2b;
+            color: white;
+            text-decoration: none;
+            padding: 8px 22px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+       
+
+        /* FOOTER */
+
+        .footer {
+            background-color: #641c2b;
+            color: #fffaf3;
+            border: 1px solid #c69b70;
+            text-align: center;
+            padding: 3mm;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div>
+            <h1>SOLE & STYLE</h1>
+            <p>FASHION • ELEGANCE • YOU</p>
+        </div>
+
+        <div class="nav">
+            HOME &nbsp; | &nbsp; COLLECTION
+        </div>
+    </header>
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <div class="intro-side">
+            NEW<br>ARRIVALS
+        </div>
+
+        <div class="intro-content">
+            <p class="intro-label">THE NEW COLLECTION</p>
+            <h2>Step into Style</h2>
+            <p>From everyday elegance to special occasions,</p>
+            <p>discover the little things that make you shine.</p>
+
+            <div class="intro-bottom">
+                HANDPICKED FOR YOU &nbsp; | &nbsp; STYLE THAT SPEAKS
+            </div>
+        </div>
+
+        <div class="intro-side">
+            JUST<br>DROPPED
+        </div>
+
+    </section>
+
+    <!-- PRODUCT CARDS -->
+
+    <main class="products">
+
+        <!-- HANDBAGS -->
+
+        <div class="product-card">
+            <img src="handbag.jpg" alt="Handbag">
+
+            <h3>Handbags</h3>
+            <p>Chic| Graceful| Everyday Elegance.</p>
+
+            <div class="product-meta">
+                <span class="product-tag">BESTSELLER</span>
+                <div class="price"><strike>₹2,999</strike>  NOW ₹2,499 </div>
+                <span class="product-tag">ELEGANT</span>
+            </div>
+
+            <a href="#" class="shop-button">Shop Now</a>
+        
+        </div>
+
+        <!-- HEELS -->
+
+        <div class="product-card">
+            <img src="heels.jpg" alt="High heels">
+
+            <h3>Heels</h3>
+            <p>Bold| Classy |Made to impress</p>
+
+            <div class="product-meta">
+                <span class="product-tag">PARTY WEAR</span>
+                <div class="price"><strike>₹3,499</strike>  29% OFF</div>
+                <span class="product-tag">TRENDING</span>
+            </div>
+
+            <a href="#" class="shop-button">Shop Now</a>
+            
+        </div>
+
+        <!-- JEWELLERY -->
+
+        <div class="product-card">
+            <img src="neck.jpg" alt="Jewellery">
+
+            <h3>Jewellery</h3>
+            <p>Timeless |A Little Sparkle in Every Moment | Delicate</p>
+
+            <div class="product-meta">
+                <span class="product-tag">HANDPICKED</span>
+                <div class="price"><strike>₹2,999</strike> starting at ₹1,999</div>
+                <span class="product-tag">EXCLUSIVE</span>
+            </div>
+
+            <a href="#" class="shop-button">Shop Now</a>
+            
+        </div>
+
+        <!-- PERFUMES -->
+
+        <div class="product-card">
+            <img src="perfume.png" alt="Perfume">
+
+            <h3>Perfumes</h3>
+            <p> Elegant|A Scent of Pure Elegance | Captivating</p>
+
+            <div class="product-meta">
+                <span class="product-tag">SIGNATURE</span>
+                <div class="price">starting at ₹2,999</div>
+                <span class="product-tag">LUXURY</span>
+            </div>
+
+            <a href="#" class="shop-button">Shop Now</a>
+            
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        Because you deserve the best.
+        &nbsp; | &nbsp; SOLE & STYLE
+    </footer>
+
+</div>
+
+</body>
+</html>

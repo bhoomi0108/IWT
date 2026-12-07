@@ -1,0 +1,35 @@
+EXPERIMENT NO. 5
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : College Event Page with Images, Audio and Video
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To create a college event webpage incorporating images, audio and video
+  using appropriate HTML5 elements and attributes.
+
+THEORY:
+  <img> embeds images (src, alt, width, height). <audio> and <video> embed
+  media with the controls, autoplay, loop, muted and poster attributes, and
+  <source> offers multiple formats for browser support. <figure> and
+  <figcaption> group a media item with its caption.
+
+TAGS / PROPERTIES USED:
+  <img>, alt, <figure>, <figcaption>, <audio>, <video>, <source>, controls,
+  poster
+
+PROCEDURE:
+  1. Create event.html and a folder for media files.
+  2. Add event banner using <img> with alt text.
+  3. Add a gallery using <figure> and <figcaption>.
+  4. Add <audio controls> with <source> for the event theme song.
+  5. Add <video controls poster="..."> with <source> tags (mp4/webm).
+  6. Add fallback text inside the media tags.
+  7. Test playback in the browser.
+
+EXPECTED OUTPUT:
+  - Event page showing images with captions, an audio player and a video
+    player with controls.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

@@ -1,0 +1,36 @@
+EXPERIMENT NO. 4
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Course Information Page with Lists, Tables and Navigation
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To develop a course information webpage using ordered and unordered lists,
+  nested lists, tables, hyperlinks and navigation links.
+
+THEORY:
+  <ul> creates bulleted lists and <ol> numbered lists; lists can be nested
+  inside <li>. Tables use <table>, <tr>, <th> and <td>, with colspan and
+  rowspan for merging cells. Navigation links use <a> with href and anchor ids
+  for in-page jumps.
+
+TAGS / PROPERTIES USED:
+  <ul>, <ol>, <li>, nested lists, <table>, <tr>, <th>, <td>, <caption>,
+  colspan, rowspan, <a>
+
+PROCEDURE:
+  1. Create courses.html with a navigation bar using an unordered list of
+     links.
+  2. Add an ordered list of the semester-wise course steps.
+  3. Add a nested list: course -> units -> topics.
+  4. Create a table of subject code, name, credits and faculty with <th>
+     headings and <caption>.
+  5. Use colspan/rowspan in at least one row.
+  6. Add anchor links to jump between sections.
+  7. Verify all links.
+
+EXPECTED OUTPUT:
+  - A page with a menu, nested lists and a formatted course table.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

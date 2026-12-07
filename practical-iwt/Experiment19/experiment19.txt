@@ -1,0 +1,34 @@
+EXPERIMENT NO. 19
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Student Portal using Bootstrap Components
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To build a student portal interface using Bootstrap Navbar, responsive
+  navigation, forms, buttons, cards and grid components.
+
+THEORY:
+  Bootstrap provides ready-made components. The .navbar with .navbar-toggler
+  collapses into a hamburger menu on small screens. Forms use .form-control
+  and .form-label; buttons use .btn .btn-primary; cards use .card, .card-body
+  and .card-title.
+
+TAGS / PROPERTIES USED:
+  navbar, navbar-toggler, form-control, btn, card, row/col grid
+
+PROCEDURE:
+  1. Include the Bootstrap CDN CSS and JS bundle.
+  2. Create a responsive navbar (navbar-expand-lg) with the brand and links.
+  3. Add a login/registration form using form-control, form-select and form-
+     check.
+  4. Add a row of cards (courses, results, notices) using the grid.
+  5. Add buttons with different btn-* classes.
+  6. Test the navbar collapse in mobile view.
+
+EXPECTED OUTPUT:
+  - A responsive student portal with a collapsible navbar, form, buttons and
+    cards.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

@@ -1,0 +1,37 @@
+EXPERIMENT NO. 8
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : SEO-friendly Course Webpage with Meta Tags and Favicon
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To prepare an online college course webpage using suitable meta tags,
+  favicon, page title, semantic elements, headings and basic SEO practices.
+
+THEORY:
+  Meta tags in <head> give information about the page: charset, viewport,
+  description, keywords and author. A descriptive <title>, a single <h1>,
+  proper heading order, semantic tags, alt text and clean URLs help search
+  engines. The favicon is the small icon in the browser tab, added using <link
+  rel="icon">.
+
+TAGS / PROPERTIES USED:
+  <title>, <meta>, <link rel=icon>, description, viewport, semantic tags,
+  heading hierarchy
+
+PROCEDURE:
+  1. Create course.html with semantic structure.
+  2. Add <meta charset>, <meta name="viewport">, <meta name="description"> and
+     <meta name="author">.
+  3. Add a unique <title> of 50-60 characters.
+  4. Add <link rel="icon" href="favicon.ico">.
+  5. Use one <h1> and ordered h2/h3 headings.
+  6. Add alt text to images and meaningful link text.
+  7. Check the tab icon and title in the browser.
+
+EXPECTED OUTPUT:
+  - Course page with favicon and title in the browser tab and meta information
+    in the page source.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

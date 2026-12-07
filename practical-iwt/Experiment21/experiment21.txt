@@ -1,0 +1,35 @@
+EXPERIMENT NO. 21
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Cross-browser Testing and Performance Optimisation
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To test a responsive college event webpage on different browsers and screen
+  sizes, identify compatibility issues, and optimise images, CSS and media to
+  improve loading performance.
+
+THEORY:
+  Browsers may render CSS differently, so pages should be tested on Chrome,
+  Firefox, Edge and Safari and on several screen sizes. Performance improves
+  by compressing images (WebP/JPEG), using the correct image size, lazy
+  loading (loading="lazy"), minifying CSS/JS, and removing unused files.
+  Lighthouse in Developer Tools measures performance.
+
+TAGS / PROPERTIES USED:
+  Lighthouse, device toolbar, image compression, WebP, lazy loading,
+  minification
+
+PROCEDURE:
+  1. Open the page in Chrome, Firefox and Edge and note any differences.
+  2. Use the device toolbar to test mobile, tablet and desktop sizes.
+  3. Run a Lighthouse audit and note the score.
+  4. Compress and resize images, convert to WebP and add loading="lazy".
+  5. Minify the CSS and remove unused code.
+  6. Run Lighthouse again and compare the scores before and after.
+
+EXPECTED OUTPUT:
+  - A before/after comparison of load time, page size and Lighthouse score.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

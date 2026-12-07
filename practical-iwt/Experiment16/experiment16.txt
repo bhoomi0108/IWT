@@ -1,0 +1,36 @@
+EXPERIMENT NO. 16
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Pseudo-classes and Pseudo-elements
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To develop a webpage using pseudo-classes and pseudo-elements, using
+  ::before and ::after to insert decorative or functional content without
+  modifying HTML.
+
+THEORY:
+  Pseudo-classes target an element state or position (:hover, :focus, :active,
+  :first-child, :nth-child(), :not()). Pseudo-elements style a part of an
+  element or add generated content (::before, ::after, ::first-letter,
+  ::first-line, ::selection). ::before and ::after need the content property.
+
+TAGS / PROPERTIES USED:
+  :hover, :focus, :active, :first-child, :nth-child(), ::before, ::after,
+  ::first-letter, content
+
+PROCEDURE:
+  1. Create a page with links, buttons, a list and paragraphs.
+  2. Style links with :hover, :active and :focus.
+  3. Use :first-child, :last-child and :nth-child(odd) on list/table rows.
+  4. Use p::first-letter and p::first-line for typography.
+  5. Use ::before/::after with content to add icons, quotation marks or
+     decorative lines.
+  6. Style ::selection.
+
+EXPECTED OUTPUT:
+  - Interactive hover effects, striped list rows and decorative content added
+    through CSS only.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

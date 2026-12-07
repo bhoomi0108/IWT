@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threadwork - Clothing Store</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2a44;
+  background: white;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* HEADER */
+#site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1f2a44;
+  color: white;
+  padding: 5px 4%;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+nav ul {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: orange;
+}
+
+/* HERO */
+#hero {
+  background-color: #2e4a7d;
+  background-image:
+    linear-gradient(rgba(31,42,68,.65),rgba(31,42,68,.65)),
+    url("hero.jpg");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  padding: 15px 6%;
+}
+
+#hero h1 {
+  margin: 0;
+  font-size: clamp(2rem,4vw,3rem);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px 4px #0008;
+}
+
+#hero p {
+  margin: 7px auto 12px;
+  font-size: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  background: orange;
+  color: #1f2a44;
+  padding: 8px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: gold;
+}
+
+/* CATEGORIES */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+}
+
+.categories div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 85px;
+  padding: 15px;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 5px black;
+  background-size: cover;
+  background-position: center;
+  background-color: #2e4a7d;
+}
+
+#men {
+  background-image: linear-gradient(#0005,#0005),url("men.jpg");
+}
+
+#women {
+  background-image: linear-gradient(#0005,#0005),url("women.jpg");
+}
+
+#kids {
+  background-image: linear-gradient(#0005,#0005),url("kids.jpg");
+}
+
+#acc {
+  background-image: linear-gradient(#0005,#0005),url("accessories.jpg");
+}
+
+/* PRODUCT HEADING */
+#new {
+  text-align: center;
+  font-size: 1.8rem;
+  margin: 0;
+  padding: 12px 0 5px;
+}
+
+/* PRODUCTS */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  padding: 12px 4% 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e3e6ee;
+  border-radius: 9px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 2px 7px #00000012;
+}
+
+.card .swatch {
+  height: 280px;
+  overflow: hidden;
+}
+
+.card .swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 10px 12px 5px;
+  font-size: 1.05rem;
+}
+
+.card p {
+  margin: 0 12px 9px;
+  line-height: 1.45;
+  flex-grow: 1;
+  font-size: .92rem;
+}
+
+.price {
+  margin: 0 12px 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #2e4a7d;
+}
+
+/* SECOND PAGE */
+.page-two {
+  padding-top: 15px;
+}
+
+.page-heading {
+  text-align: center;
+  background: #1f2a44;
+  color: white;
+  padding: 12px;
+  margin: 0 0 14px;
+}
+
+.page-heading h2 {
+  margin: 0 0 4px;
+}
+
+.page-heading p {
+  margin: 0;
+  font-size: .9rem;
+}
+
+/* ACCESSORY PRODUCTS */
+.accessories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 8px 5% 20px;
+}
+
+.accessory-card {
+  border: 1px solid #e3e6ee;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px #00000012;
+  text-align: center;
+  background: white;
+}
+
+.accessory-card .photo {
+  height: 220px;
+  overflow: hidden;
+}
+
+.accessory-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.accessory-card h3 {
+  margin: 10px 0 5px;
+  font-size: 1.15rem;
+}
+
+.accessory-card p {
+  margin: 0 12px 8px;
+  line-height: 1.5;
+  font-size: .92rem;
+}
+
+.accessory-card .price {
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* SALE */
+.sale {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  background: #f2a93b;
+  color: #1f2a44;
+  padding: 22px 5%;
+  margin-top: 5px;
+}
+
+.sale h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.sale p {
+  line-height: 1.6;
+  margin: 6px 0;
+}
+
+.sale ul {
+  padding-left: 20px;
+  line-height: 1.8;
+  margin: 5px 0;
+}
+
+/* FOOTER */
+footer {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 20px;
+  background: #1f2a44;
+  color: white;
+  padding: 22px 4% 12px;
+}
+
+footer h3 {
+  margin: 0 0 9px;
+}
+
+footer p {
+  line-height: 1.6;
+  margin: 5px 0;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer li {
+  margin-bottom: 7px;
+}
+
+.copyright {
+  grid-column: 1/-1;
+  text-align: center;
+  border-top: 1px solid #ffffff55;
+  padding-top: 12px;
+  margin: 5px 0 0;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .categories {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .products {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #site-header {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .sale, footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+  #site-header,
+  #hero,
+  .categories,
+  #new,
+  .products,
+  .page-heading,
+  .accessory-card,
+  .sale,
+  footer {
+    break-inside: avoid;
+  }
+
+  /* FIRST PAGE */
+  .categories div {
+    min-height: 65px;
+  }
+
+  .products {
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    padding: 22px 2% 20px;
+  }
+
+  .card .swatch {
+    height: 225px;
+  }
+
+  .card h3 {
+    font-size: 10pt;
+  }
+
+  .card p {
+    font-size: 8pt;
+  }
+
+  .card .price {
+    font-size: 10pt;
+  }
+
+  /* SECOND PAGE */
+  .page-two {
+    padding-top: 5px;
+  }
+
+  .page-heading {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .accessories {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 5px 3% 10px;
+  }
+
+  .accessory-card .photo {
+    height: 190px;
+    overflow: hidden;
+  }
+
+  .accessory-card h3 {
+    font-size: 12pt;
+  }
+
+  .accessory-card p {
+    font-size: 9pt;
+  }
+
+  .sale {
+    padding: 20px 4%;
+    gap: 20px;
+  }
+
+  .sale h2 {
+    font-size: 15pt;
+  }
+
+  .sale p,
+  .sale ul {
+    font-size: 10pt;
+  }
+
+  footer {
+    display: grid;
+    padding: 12px 4% 8px;
+    font-size: 9pt;
+    gap: 15px;
+    
+  }
+
+  a {
+    color: inherit;
+  }
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="logo">THREADWORK</div>
+
+  <nav>
+    <ul>
+      <li><a href="#men">Men</a></li>
+      <li><a href="#women">Women</a></li>
+      <li><a href="#kids">Kids</a></li>
+      <li><a href="#sale">Sale</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <h1>Wear the Season</h1>
+  <p>Everyday fashion made for comfort, confidence and style.</p>
+  <a class="btn" href="#new">Shop New Arrivals</a>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div id="men">Men</div>
+  <div id="women">Women</div>
+  <div id="kids">Kids</div>
+  <div id="acc">Accessories</div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<h2 id="new">NEW ARRIVALS</h2>
+
+<section class="products">
+
+  <article class="card">
+    <div class="swatch" style="background-color:#cfe0f7;">
+      <img src="cotton-tees.jpg" alt="Classic Cotton Tee">
+    </div>
+    <h3>Classic Cotton Tee</h3>
+    <p>Soft, breathable cotton with a relaxed fit. Perfect for everyday comfort and available in six attractive colours.</p>
+    <span class="price">₹499</span>
+  </article>
+
+  <article class="card">
+    <div class="swatch" style="background-color:#ffe3b8;">
+      <img src="jeans.jpg" alt="Straight-fit Jeans">
+    </div>
+    <h3>Straight-fit Jeans</h3>
+    <p>Premium denim with a comfortable mid-rise waist and a little stretch for easy movement throughout the day.</p>
+    <span class="price">₹1,599</span>
+  </article>
+
+  <article class="card">
+    <div class="swatch" style="background-color:#d6f0e8;">
+      <img src="jacket.jpg" alt="Wool Blend Jacket">
+    </div>
+    <h3>Wool Blend Jacket</h3>
+    <p>A stylish and warm jacket with a lightweight feel. Perfect for winter mornings, outings and casual occasions.</p>
+    <span class="price">₹2,999</span>
+  </article>
+
+  <article class="card">
+    <div class="swatch" style="background-color:#ecdcf7;">
+      <img src="floral dress.jpg" alt="Floral Summer Dress">
+    </div>
+    <h3>Floral Summer Dress</h3>
+    <p>A flowy rayon dress with a beautiful floral print and a comfortable knee-length design for summer outings.</p>
+    <span class="price">₹1,299</span>
+  </article>
+
+  <article class="card">
+    <div class="swatch" style="background-color:#ffd6d6;">
+      <img src="scarf.jpg" alt="Knit Winter Scarf">
+    </div>
+    <h3>Knit Winter Scarf</h3>
+    <p>A soft chunky-knit scarf with elegant fringed edges. An ideal accessory for sweaters, jackets and winter outfits.</p>
+    <span class="price">₹399</span>
+  </article>
+
+  <article class="card">
+    <div class="swatch" style="background-color:#e0e0e0;">
+      <img src="sneakers.jpg" alt="Canvas Sneakers">
+    </div>
+    <h3>Canvas Sneakers</h3>
+    <p>Lightweight everyday sneakers with cushioned soles and a simple versatile design for comfortable casual styling.</p>
+    <span class="price">₹1,199</span>
+  </article>
+
+</section>
+
+<!-- SECOND PAGE -->
+<section class="page-two">
+
+  <div class="page-heading">
+    <h2>Complete Your Look</h2>
+    <p>Discover the perfect accessories for every outfit.</p>
+  </div>
+
+  <!-- ACCESSORY COLLECTION -->
+  <section class="accessories">
+
+    <article class="accessory-card">
+      <div class="photo">
+        <img src="elegant.jpg" alt="Elegant Jewellery Collection">
+      </div>
+      <h3>Elegant Jewellery</h3>
+      <p>Beautiful earrings and necklaces to add elegance to your everyday look.</p>
+      <span class="price">Starting at ₹599</span>
+    </article>
+
+    <article class="accessory-card">
+      <div class="photo">
+        <img src="handbags.jpg" alt="Classic Handbags">
+      </div>
+      <h3>Classic Handbags</h3>
+      <p>Stylish and practical handbags for everyday outings and special occasions.</p>
+      <span class="price">Starting at ₹999</span>
+    </article>
+
+    <article class="accessory-card">
+      <div class="photo">
+        <img src="watches.jpg" alt="Fashion Watches">
+      </div>
+      <h3>Timeless Watches</h3>
+      <p>Elegant watches that combine everyday usefulness with a fashionable look.</p>
+      <span class="price">Starting at ₹799</span>
+    </article>
+
+    <article class="accessory-card">
+      <div class="photo">
+        <img src="sunglasses.jpg" alt="Fashion Sunglasses">
+      </div>
+      <h3>Stylish Sunglasses</h3>
+      <p>Trendy sunglasses that complete your look and make every outfit stand out.</p>
+      <span class="price">Starting at ₹499</span>
+    </article>
+
+  </section>
+
+  <!-- WINTER SALE -->
+  <section class="sale" id="sale">
+
+    <div>
+      <h2>Winter Sale - Up to 50% Off!</h2>
+      <p>Refresh your wardrobe with our seasonal collection of jackets, sweaters and winter essentials at special prices.</p>
+      <p style="font-weight:bold;color:#7a1f1f;">
+        Limited-time offers. Shop your favourites today!
+      </p>
+    </div>
+
+    <div>
+      <h2>Shopping Benefits</h2>
+      <ul>
+        <li>Free shipping above ₹999</li>
+        <li>Easy 30-day returns</li>
+        <li>Secure payment options</li>
+        <li>Sizes from XS to 4XL</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div>
+      <h3>About Threadwork</h3>
+      <p>Your destination for comfortable everyday clothing, seasonal favourites and stylish accessories at affordable prices.</p>
+      <p>Quality, comfort and fashion come together at Threadwork.</p>
+    </div>
+
+    <div>
+      <h3>Customer Help</h3>
+      <ul>
+        <li>Size Guide</li>
+        <li>Shipping</li>
+        <li>Returns</li>
+        <li>Contact Us</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Follow Us</h3>
+      <ul>
+        <li>Instagram</li>
+        <li>Facebook</li>
+        <li>YouTube</li>
+        <li>Pinterest</li>
+      </ul>
+    </div>
+
+    <p class="copyright">
+      © 2026 Threadwork. All Rights Reserved. | Fashion for Every Season.
+    </p>
+
+  </footer>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+EXPERIMENT NO. 12
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : CSS Selectors, Specificity and Inheritance
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To create a student profile webpage demonstrating element, class, ID,
+  attribute and combined selectors along with specificity and inheritance.
+
+THEORY:
+  Selectors choose elements to style: element (p), class (.name), ID (#id),
+  attribute ([type="text"]), descendant (div p), child (ul > li) and group
+  (h1, h2). Specificity decides conflicts: inline > ID > class/attribute >
+  element. Some properties (colour, font) are inherited by child elements.
+
+TAGS / PROPERTIES USED:
+  element, .class, #id, [attribute], descendant, child, group selectors,
+  specificity, inheritance
+
+PROCEDURE:
+  1. Create profile.html and profile.css.
+  2. Style elements using element selectors (body, h1, p).
+  3. Create classes and IDs and style them.
+  4. Use attribute selectors such as input[type="text"].
+  5. Use descendant, child and group selectors.
+  6. Apply conflicting rules to one element to demonstrate specificity.
+  7. Set colour/font on body to show inheritance.
+
+EXPECTED OUTPUT:
+  - A student profile page styled by different selectors, with the result
+    matching the specificity order.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.

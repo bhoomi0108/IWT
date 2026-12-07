@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chitkara College Website</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f6f8;
+            color: #263449;
+            line-height: 1.38;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: #102b4e;
+            color: #fff4c2;
+            text-align: center;
+            padding: 12px 16px;
+        }
+        header h1 { margin: 0; font-size: 24px; letter-spacing: 1px; }
+        header p { margin: 2px 0 0; font-size: 12.5px; }
+
+        nav {
+            background-color: #183d65;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 6px 12px;
+            gap: 6px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 4px 13px;
+            border-radius: 5px;
+            font-size: 12.5px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        nav a:hover { background-color: #f5df91; color: #102b4e; }
+
+        .hero {
+            background-color: #fff1b8;
+            text-align: center;
+            padding: 14px 18px;
+            border-bottom: 3px solid #e6c65c;
+        }
+        .hero h2 { color: #102b4e; font-size: 22px; margin: 0 0 4px; }
+        .hero p { max-width: 780px; margin: 0 auto; font-size: 13px; }
+
+        .hero-highlights {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 8px;
+        }
+        .hero-highlights span {
+            background-color: #ffffff;
+            color: #102b4e;
+            border: 1px solid #d9be63;
+            padding: 2px 11px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: bold;
+        }
+
+        .hero a.cta-btn {
+            display: inline-block;
+            background-color: #102b4e;
+            color: white;
+            padding: 6px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 9px;
+            font-size: 12.5px;
+            font-weight: bold;
+        }
+        .hero a.cta-btn:hover { background-color: #31577d; }
+
+        main { width: 96%; max-width: 1280px; margin: 8px auto; }
+
+        section {
+            background-color: white;
+            padding: 10px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(16, 43, 78, 0.06);
+            break-inside: avoid;
+        }
+        section h2 {
+            color: #102b4e;
+            font-size: 17px;
+            border-bottom: 2px solid #f0d77e;
+            padding-bottom: 4px;
+            margin: 0 0 7px;
+        }
+        section > p { margin: 0 0 4px; font-size: 12.5px; }
+        #about p { margin: 0 0 5px; font-size: 13px; }
+
+        /* About */
+        .about-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+        .about-box {
+            flex: 1 1 220px;
+            background-color: #f4f6fa;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-top: 3px solid #102b4e;
+            font-size: 12px;
+        }
+        .about-box strong { display: block; color: #102b4e; font-size: 13.5px; margin-bottom: 2px; }
+
+        .stats-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+        .stat {
+            flex: 1 1 130px;
+            text-align: center;
+            background-color: #fff1b8;
+            border-radius: 6px;
+            padding: 6px;
+        }
+        .stat b { display: block; font-size: 18px; color: #102b4e; }
+        .stat span { font-size: 11px; }
+
+        /* Courses: 3 equal columns, every card the same height */
+        .course-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+            gap: 8px;
+        }
+        .course {
+            background-color: #f5f2e7;
+            padding: 8px 12px;
+            border-left: 5px solid #183d65;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+        }
+        .course h3 { color: #102b4e; margin: 0 0 4px; font-size: 15px; }
+        .course p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.35; flex: 1 1 auto; }
+        .course-tag {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 10.5px;
+            font-weight: bold;
+            color: #183d65;
+            background-color: #fff1b8;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        /* Notices: 2 equal columns, every card the same height */
+        .notice-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 1fr;
+            gap: 8px;
+        }
+        .notice-card {
+            background-color: #fff1b8;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border-left: 5px solid #102b4e;
+        }
+        .notice-card strong { display: block; color: #102b4e; font-size: 13.5px; margin-bottom: 3px; }
+        .notice-card p { margin: 0; font-size: 12.5px; line-height: 1.4; }
+
+        /* Events table */
+        table { width: 100%; border-collapse: collapse; font-size: 11.8px; }
+        th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #e3e7ee; }
+        th { background-color: #102b4e; color: #fff4c2; font-size: 11.8px; }
+        tr:nth-child(even) td { background-color: #f4f6fa; }
+
+        /* Contact */
+        .contact-layout { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+        .contact-form {
+            flex: 2 1 360px;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .form-field { flex: 1 1 200px; }
+
+        .contact-sidebar {
+            flex: 1 1 250px;
+            background-color: #f4f6fa;
+            border-left: 4px solid #183d65;
+            padding: 9px 12px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .contact-sidebar h3 { margin: 0 0 6px; color: #102b4e; font-size: 15px; }
+        .contact-sidebar p { margin: 6px 0; font-size: 12.5px; line-height: 1.38; }
+        .sidebar-note {
+            background-color: #fff1b8;
+            border-left: 3px solid #102b4e;
+            padding: 6px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        label { display: block; margin-top: 5px; font-weight: bold; font-size: 11.8px; }
+        input, textarea, select {
+            width: 100%;
+            padding: 5px 8px;
+            margin-top: 2px;
+            border: 1px solid #b5becb;
+            border-radius: 5px;
+            font-size: 11.8px;
+            font-family: inherit;
+        }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: #183d65; }
+
+        /* message box grows to use leftover space in the form */
+        textarea { flex: 1 1 auto; min-height: 60px; resize: vertical; }
+
+        button {
+            background-color: #102b4e;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            margin-top: 7px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            align-self: flex-start;
+        }
+        button:hover { background-color: #31577d; }
+
+        footer {
+            background-color: #102b4e;
+            color: white;
+            text-align: center;
+            padding: 8px 14px;
+        }
+        footer p { margin: 2px 0; font-size: 11.5px; }
+        footer a { color: #fff1b8; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        /* 2-page layout */
+        .page {
+            min-height: 274mm;
+            max-height: 278mm;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .page-1 { break-after: page; page-break-after: always; }
+        .page-2 { break-after: avoid; page-break-after: avoid; }
+
+        .page main {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+            margin: 8px 0 0;
+        }
+
+        /* each section shares the free height, and its main block grows with it (no gaps) */
+        .page main section {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            margin-bottom: 0;
+            padding: 9px 14px;
+        }
+        #about .about-grid,
+        #courses .course-container,
+        #notices .notice-grid,
+        #events table,
+        #contact .contact-layout { flex: 1 1 auto; }
+
+        .page-2 footer { margin-top: 8px; padding: 7px 14px; }
+
+        @media (max-width: 600px) {
+            .page { max-height: none; overflow: visible; }
+            nav { flex-direction: column; text-align: center; }
+            .hero h2 { font-size: 20px; }
+            main { width: 96%; }
+            section { padding: 12px; }
+            .course-container, .notice-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= PAGE 1 ================= -->
+    <div class="page page-1">
+
+        <header id="home">
+            <h1>CHITKARA UNIVERSITY</h1>
+            <p>Knowledge &bull; Innovation &bull; Excellence</p>
+        </header>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#notices">Notices</a>
+            <a href="#events">Events</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="hero">
+            <h2>Welcome to Chitkara University</h2>
+            <p>Building knowledge, practical skills, and career readiness for a brighter future.</p>
+
+            <div class="hero-highlights">
+                <span>Industry-Aligned Curriculum</span>
+                <span>Modern Labs &amp; Library</span>
+                <span>Active Campus Life</span>
+                <span>Mentorship &amp; Workshops</span>
+            </div>
+
+            <a href="#courses" class="cta-btn">Explore Courses</a>
+        </div>
+
+        <main>
+
+            <!-- About -->
+            <section id="about">
+                <h2>About Our College</h2>
+                <div>
+                    <p>
+                        Our college provides quality education, hands-on learning,
+                        and supportive mentorship to help students build strong academic foundations.
+                    </p>
+                    <p>
+                        We encourage innovation, teamwork, and holistic growth
+                        through structured coursework, technical clubs, seminars, and campus activities.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-box">
+                        <strong>Practical Learning</strong>
+                        <span>Lab sessions, real-world projects, and guided mentorship. Teams build and present mini-projects every semester with faculty feedback.</span>
+                    </div>
+                    <div class="about-box">
+                        <strong>Skill Development</strong>
+                        <span>Communication, problem-solving, and technical workshops. Aptitude training, coding drills, and soft-skill classes are built into the schedule.</span>
+                    </div>
+                    <div class="about-box">
+                        <strong>Student Support</strong>
+                        <span>Dedicated faculty advisors, digital library access, and career guidance. Weekly doubt-clearing sessions and peer study groups run all year.</span>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat"><b>25+</b><span>Years of Excellence</span></div>
+                    <div class="stat"><b>10,000+</b><span>Students Enrolled</span></div>
+                    <div class="stat"><b>500+</b><span>Expert Faculty</span></div>
+                    <div class="stat"><b>200+</b><span>Recruiting Partners</span></div>
+                </div>
+            </section>
+
+            <!-- Courses -->
+            <section id="courses">
+                <h2>Our Popular Courses</h2>
+
+                <div class="course-container">
+
+                    <article class="course">
+                        <h3>Computer Science</h3>
+                        <p>Learn programming, software development, data structures, operating systems, and cloud basics through lab assignments.<br><small>Duration: 4 Years &bull; Intake: 180 Seats</small></p>
+                        <span class="course-tag">Core Tech &amp; Coding</span>
+                    </article>
+
+                    <article class="course">
+                        <h3>Business Management</h3>
+                        <p>Develop management, organizational communication, financial accounting, marketing strategy, and leadership skills via case studies.<br><small>Duration: 3 Years &bull; Intake: 120 Seats</small></p>
+                        <span class="course-tag">Strategy &amp; Leadership</span>
+                    </article>
+
+                    <article class="course">
+                        <h3>Data Science</h3>
+                        <p>Explore data analysis, probability, statistics, data visualization, Python workflows, and machine learning fundamentals.<br><small>Duration: 4 Years &bull; Intake: 120 Seats</small></p>
+                        <span class="course-tag">Analytics &amp; AI</span>
+                    </article>
+
+                    <article class="course">
+                        <h3>Computer Applications</h3>
+                        <p>Build practical skills in web technologies, relational databases, object-oriented programming, and full-stack application design.<br><small>Duration: 3 Years &bull; Intake: 150 Seats</small></p>
+                        <span class="course-tag">Web &amp; Software</span>
+                    </article>
+
+                    <article class="course">
+                        <h3>Electronics &amp; Communication</h3>
+                        <p>Study analog/digital circuits, microcontrollers, embedded systems, signal processing, and modern communication networks.<br><small>Duration: 4 Years &bull; Intake: 120 Seats</small></p>
+                        <span class="course-tag">Hardware &amp; IoT</span>
+                    </article>
+
+                    <article class="course">
+                        <h3>Design &amp; Media</h3>
+                        <p>Create with graphic design, 2D/3D animation, user-interface prototyping, media production, and digital storytelling.<br><small>Duration: 3 Years &bull; Intake: 90 Seats</small></p>
+                        <span class="course-tag">Creative &amp; Digital</span>
+                    </article>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ================= PAGE 2 ================= -->
+    <div class="page page-2">
+
+        <main>
+
+            <!-- Notices -->
+            <section id="notices">
+                <h2>Latest College Notices</h2>
+
+                <div class="notice-grid">
+                    <div class="notice-card">
+                        <strong>Notice 1: Examinations</strong>
+                        <p>End-semester exam timetable, admit card rules, and internal assessment guidelines are live. Check department boards for room numbers and reporting times.</p>
+                    </div>
+
+                    <div class="notice-card">
+                        <strong>Notice 2: Campus Fest</strong>
+                        <p>Team and solo entries are open for the annual cultural, music, drama, and tech festival. Submit forms at the Student Council desk before month end.</p>
+                    </div>
+
+                    <div class="notice-card">
+                        <strong>Notice 3: Library Hours</strong>
+                        <p>Extended reading room, e-journal terminal, and book-lending hours run during study weeks. Open 8:00 AM to 8:00 PM Monday through Saturday.</p>
+                    </div>
+
+                    <div class="notice-card">
+                        <strong>Notice 4: Workshops</strong>
+                        <p>Hands-on coding bootcamps, presentation clinics, resume reviews, and mock interviews are open for sign-up. Seats are allotted first-come, first-served.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events -->
+            <section id="events">
+                <h2>Upcoming Events</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Category</th>
+                            <th>Venue</th>
+                            <th>Timing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Annual Tech Fest</td><td>Technical</td><td>Main Auditorium</td><td>10:00 AM onwards</td></tr>
+                        <tr><td>Coding Hackathon</td><td>Competition</td><td>Computing Lab 2</td><td>24-hour event</td></tr>
+                        <tr><td>Career Guidance Seminar</td><td>Placement</td><td>Seminar Hall</td><td>11:30 AM</td></tr>
+                        <tr><td>Inter-College Sports Meet</td><td>Sports</td><td>College Grounds</td><td>8:00 AM</td></tr>
+                        <tr><td>UI/UX &amp; Design Showcase</td><td>Creative</td><td>Design Studio 1</td><td>2:00 PM</td></tr>
+                        <tr><td>Industry Alumni Panel</td><td>Networking</td><td>Conference Hall B</td><td>1:30 PM</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact">
+                <h2>Contact Us</h2>
+
+                <div class="contact-layout">
+                    <form class="contact-form" action="#" method="get">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="studentName">Student Name</label>
+                                <input type="text" id="studentName" name="studentName"
+                                       placeholder="e.g., Aarav Sharma" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email"
+                                       placeholder="e.g., aarav.sharma@college.edu" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="course">Select Course</label>
+                                <select id="course" name="course">
+                                    <option value="">Choose a course</option>
+                                    <option>Computer Science</option>
+                                    <option>Business Management</option>
+                                    <option>Data Science</option>
+                                    <option>Computer Applications</option>
+                                    <option>Electronics &amp; Communication</option>
+                                    <option>Design &amp; Media</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="topic">Enquiry Topic</label>
+                                <select id="topic" name="topic">
+                                    <option value="">Choose a topic</option>
+                                    <option>Admissions &amp; Courses</option>
+                                    <option>Examination &amp; Academics</option>
+                                    <option>Library &amp; Campus Facilities</option>
+                                    <option>General Support</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="3"
+                                  placeholder="Share your questions regarding eligibility, course syllabus, exam dates, events, or campus facilities..."></textarea>
+
+                        <button type="submit">Submit</button>
+                    </form>
+
+                    <aside class="contact-sidebar">
+                        <div>
+                            <h3>Student Helpdesk</h3>
+                            <p><strong>Email:</strong> info@college.edu &bull; <strong>Phone:</strong> +91-1762-507084</p>
+                            <p><strong>Office Hours:</strong> Mon&ndash;Sat, 9:00 AM &ndash; 5:00 PM</p>
+                            <p><strong>Academic Support:</strong> Course guidance, timetable queries, credit transfer, and student mentoring.</p>
+                            <p><strong>Campus Desk:</strong> Official notices, reading room passes, lab schedules, and event registrations.</p>
+                            <p><strong>Admissions Cell:</strong> Eligibility criteria, fee structure, application deadlines, and merit scholarships.</p>
+                        </div>
+                        <div class="sidebar-note">
+                            <strong>Quick Tip:</strong> Include your course name and enquiry topic for faster assistance from the campus desk.
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Chitkara College. All Rights Reserved.</p>
+            <p>Email: <a href="mailto:info@college.edu">info@college.edu</a> &bull; Campus Helpdesk: Mon&ndash;Sat (9:00 AM &ndash; 5:00 PM)</p>
+            <p><a href="#home">Back to Top</a></p>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WANDERLUST - Travel Website</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f8f5;
+            color: #263d3b;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #164b49;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #e7c99d;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 290px;
+            background: linear-gradient(rgba(0,0,0,0.38), rgba(0,0,0,0.38)),
+            url("https://images.unsplash.com/photo-1501785888041-af3ef285b470");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .hero-content {
+            animation: fadeIn 1.5s ease;
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 0 0 10px 0;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 0 0 18px 0;
+        }
+
+        .hero button {
+            background-color: #d8b77e;
+            color: #263d3b;
+            border: none;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .hero button:hover {
+            background-color: white;
+            transform: scale(1.06);
+        }
+
+        /* Introduction */
+        .intro {
+            padding: 24px 5%;
+            text-align: center;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e1eae5;
+        }
+
+        .intro h2 {
+            color: #164b49;
+            font-size: 26px;
+            margin: 0 0 8px 0;
+        }
+
+        .intro p {
+            line-height: 1.6;
+            color: #5d706c;
+            max-width: 960px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+        /* Common Section */
+        .section {
+            padding: 28px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #164b49;
+            font-size: 26px;
+            margin: 0 0 6px 0;
+        }
+
+        .section-text {
+            text-align: center;
+            color: #71817c;
+            margin: 0 0 20px 0;
+            font-size: 15px;
+        }
+
+        /* Destination Cards - Full Width 4-Column Grid */
+        .destination-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .destination-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+            transition: transform 0.4s, box-shadow 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .card-content {
+            padding: 14px;
+            flex-grow: 1;
+        }
+
+        .card-content h3 {
+            color: #164b49;
+            margin: 0 0 6px 0;
+            font-size: 17px;
+        }
+
+        .card-content p {
+            color: #687873;
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Adventure Section - Full Width 4-Column Grid */
+        .adventure-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .adventure {
+            background-color: #e5eee9;
+            padding: 25px 16px;
+            text-align: center;
+            border-radius: 8px;
+            transition: transform 0.4s, background-color 0.4s;
+        }
+
+        .adventure:hover {
+            transform: rotate(1.5deg) scale(1.03);
+            background-color: #d5e5dc;
+        }
+
+        .adventure h3 {
+            color: #164b49;
+            margin: 10px 0 8px 0;
+            font-size: 17px;
+        }
+
+        .adventure p {
+            color: #61736c;
+            font-size: 13.5px;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .adventure .icon {
+            font-size: 28px;
+            font-weight: bold;
+            color: #a17c48;
+            display: inline-block;
+            animation: float 2s infinite ease-in-out;
+        }
+
+        /* Special Offer */
+        .offer {
+            background-color: #164b49;
+            color: white;
+            padding: 38px 5%;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .offer h2 {
+            font-size: 28px;
+            margin: 8px 0;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .offer p {
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto 10px auto;
+            font-size: 15px;
+        }
+
+        .offer h3 {
+            margin: 10px 0 18px 0;
+            color: #e7c99d;
+            font-size: 18px;
+        }
+
+        .offer button {
+            padding: 11px 26px;
+            background-color: #e7c99d;
+            color: #263d3b;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .offer button:hover {
+            transform: scale(1.08);
+        }
+
+        /* Why Travel With Us - Full Width 3-Column Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature-box {
+            padding: 23px 18px;
+            background-color: white;
+            border-left: 4px solid #c4a16e;
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateX(6px);
+        }
+
+        .feature-box h3 {
+            color: #164b49;
+            margin: 0 0 8px 0;
+            font-size: 17px;
+        }
+
+        .feature-box p {
+            color: #687873;
+            line-height: 1.55;
+            font-size: 13.5px;
+            margin: 0;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background-color: #e5eee9;
+            text-align: center;
+            padding: 32px 5%;
+            margin-top: 10px;
+        }
+
+        .newsletter h2 {
+            margin: 0 0 8px 0;
+            color: #164b49;
+            font-size: 24px;
+        }
+
+        .newsletter p {
+            margin: 0 0 16px 0;
+            color: #5d706c;
+            font-size: 14.5px;
+        }
+
+        .newsletter form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .newsletter input {
+            padding: 11px 14px;
+            width: 290px;
+            max-width: 100%;
+            border: 1px solid #b9c9c0;
+            border-radius: 4px;
+        }
+
+        .newsletter button {
+            padding: 11px 24px;
+            background-color: #164b49;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .newsletter button:hover {
+            background-color: #286b65;
+            transform: scale(1.04);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #123b39;
+            color: white;
+            padding: 28px 5%;
+            text-align: center;
+        }
+
+        footer h2 {
+            margin: 0 0 8px 0;
+            letter-spacing: 2px;
+            font-size: 23px;
+        }
+
+        footer p {
+            line-height: 1.5;
+            font-size: 13.5px;
+            margin: 5px 0;
+        }
+
+        footer hr {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin: 14px 0;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* Moving Text Animation */
+        .plane {
+            display: inline-block;
+            letter-spacing: 2px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #e7c99d;
+            animation: travelMove 3s infinite ease-in-out;
+        }
+
+        @keyframes travelMove {
+            0%, 100% {
+                transform: translateX(-8px);
+            }
+            50% {
+                transform: translateX(8px);
+            }
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 900px) {
+            .destination-container,
+            .adventure-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav a {
+                margin: 0 8px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .destination-container,
+            .adventure-container,
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">WANDERLUST</div>
+
+        <div>
+            <a href="#home">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#adventures">Adventures</a>
+            <a href="#offers">Offers</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Explore The World</h1>
+            <p>
+                Discover beautiful destinations, create unforgettable memories
+                and experience the joy of travelling.
+            </p>
+            <button onclick="location.href='#destinations'">
+                Explore Destinations
+            </button>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="intro">
+        <h2>Your Journey Begins Here</h2>
+        <p>
+            Welcome to WANDERLUST, a travel destination guide designed for
+            people who love exploring new places. From peaceful beaches
+            to beautiful mountains and exciting cities, we bring you
+            travel inspiration for your next adventure. Discover new
+            cultures, enjoy nature and make every journey memorable.
+        </p>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section class="section" id="destinations">
+        <h2 class="section-title">Popular Destinations</h2>
+        <p class="section-text">
+            Explore some of the most beautiful places around the world.
+        </p>
+
+        <div class="destination-container">
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4"
+                    alt="Bali landscape">
+                <div class="card-content">
+                    <h3>Bali, Indonesia</h3>
+                    <p>
+                        Enjoy tropical beaches, green landscapes, peaceful
+                        temples and beautiful sunsets in Bali.
+                    </p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7"
+                    alt="Swiss mountains">
+                <div class="card-content">
+                    <h3>Switzerland</h3>
+                    <p>
+                        Experience breathtaking mountains, charming villages
+                        and scenic views surrounded by nature.
+                    </p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34"
+                    alt="Paris city">
+                <div class="card-content">
+                    <h3>Paris, France</h3>
+                    <p>
+                        Discover elegant streets, famous landmarks,
+                        beautiful architecture and rich culture.
+                    </p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8"
+                    alt="Maldives beach">
+                <div class="card-content">
+                    <h3>Maldives</h3>
+                    <p>
+                        Relax beside clear blue waters, sandy beaches
+                        and peaceful island surroundings.
+                    </p>
+                </div>
+            </div>
+
+            <!-- South Korea -->
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451"
+                    alt="South Korea city">
+                <div class="card-content">
+                    <h3>South Korea</h3>
+                    <p>
+                        Explore Seoul's lively streets, traditional palaces,
+                        beautiful cafes and fascinating Korean culture.
+                    </p>
+                </div>
+            </div>
+
+            <!-- China -->
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d"
+                    alt="Great Wall of China">
+                <div class="card-content">
+                    <h3>China</h3>
+                    <p>
+                        Discover ancient landmarks, historic temples,
+                        beautiful landscapes and the famous Great Wall.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Japan -->
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e"
+                    alt="Japan traditional street">
+                <div class="card-content">
+                    <h3>Japan</h3>
+                    <p>
+                        Experience traditional temples, peaceful gardens,
+                        modern cities and beautiful cherry blossoms.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Italy -->
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963"
+                    alt="Italian coastal village">
+                <div class="card-content">
+                    <h3>Italy</h3>
+                    <p>
+                        Enjoy historic architecture, charming coastal towns,
+                        delicious cuisine and beautiful Italian streets.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Adventure Activities -->
+    <section class="section" id="adventures">
+        <h2 class="section-title">Choose Your Adventure</h2>
+        <p class="section-text">
+            Make your holidays more exciting with different travel experiences.
+        </p>
+
+        <div class="adventure-container">
+
+            <div class="adventure">
+                <div class="icon">01</div>
+                <h3>Mountain Trekking</h3>
+                <p>
+                    Walk through beautiful mountain trails and enjoy
+                    peaceful views from high above.
+                </p>
+            </div>
+
+            <div class="adventure">
+                <div class="icon">02</div>
+                <h3>Camping</h3>
+                <p>
+                    Spend time outdoors, enjoy fresh air and experience
+                    the beauty of nature.
+                </p>
+            </div>
+
+            <div class="adventure">
+                <div class="icon">03</div>
+                <h3>Beach Holidays</h3>
+                <p>
+                    Enjoy relaxing days near the sea with sunny weather
+                    and beautiful coastal views.
+                </p>
+            </div>
+
+            <div class="adventure">
+                <div class="icon">04</div>
+                <h3>City Exploration</h3>
+                <p>
+                    Visit popular attractions, explore local markets
+                    and discover different cultures.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Special Offer -->
+    <section class="offer" id="offers">
+        <div class="plane">SPECIAL TRAVEL OFFER</div>
+        <h2>Plan Your Next Getaway</h2>
+        <p>
+            Make your next holiday special with exciting travel packages
+            and selected seasonal discounts.
+        </p>
+        <h3>Save Up To 25% On Selected Packages</h3>
+        <button onclick="location.href='#contact'">Know More</button>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section">
+        <h2 class="section-title">Why Travel With Us?</h2>
+        <p class="section-text">
+            We make travel planning easier, more enjoyable and memorable.
+        </p>
+
+        <div class="features">
+
+            <div class="feature-box">
+                <h3>Carefully Selected Places</h3>
+                <p>
+                    Explore destinations selected for their natural beauty,
+                    culture and memorable experiences.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h3>Travel Inspiration</h3>
+                <p>
+                    Find helpful ideas and suggestions to plan interesting
+                    holidays with family and friends.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h3>Memorable Experiences</h3>
+                <p>
+                    Discover new activities, meet different people and
+                    create wonderful memories during every journey.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2>Stay Connected With WANDERLUST</h2>
+        <p>
+            Subscribe to receive travel inspiration, destination updates
+            and information about special offers.
+        </p>
+
+        <form>
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h2>WANDERLUST</h2>
+        <p>
+            Explore more. Travel further. Create memories.
+        </p>
+        <p>
+            Email: travel@wanderlust.example | Phone: +91 98765 43210
+        </p>
+        <p>
+            Home | Destinations | Adventures | Offers | Contact
+        </p>
+        <hr>
+        <p>Copyright 2026 WANDERLUST. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

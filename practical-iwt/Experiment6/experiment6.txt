@@ -1,0 +1,35 @@
+EXPERIMENT NO. 6
+============================================================
+SUBJECT : Internet and Web Technologies (26CSE0106)
+TITLE : Student Registration Form using HTML5
+SOURCE FILES : (add your .html / .css / .js files in this folder)
+
+AIM:
+  To create an HTML5 registration form using text fields, password fields,
+  radio buttons, checkboxes, dropdown lists, text areas and buttons.
+
+THEORY:
+  The <form> element collects user input and sends it to a server using action
+  and method. <input> has many types (text, password, radio, checkbox, email,
+  date). <select> creates dropdown lists, <textarea> multi-line input, and
+  <button> or input type submit/reset buttons. <label> links text to a
+  control.
+
+TAGS / PROPERTIES USED:
+  <form>, <input>, <label>, <select>, <option>, <textarea>, <button>,
+  <fieldset>
+
+PROCEDURE:
+  1. Create register.html with a <form action="#" method="post">.
+  2. Add text fields for name and email, and a password field.
+  3. Add radio buttons for gender and checkboxes for hobbies.
+  4. Add a <select> for course/branch and a <textarea> for address.
+  5. Group fields with <fieldset> and <legend>.
+  6. Add Submit and Reset buttons.
+  7. Open in a browser and test the form.
+
+EXPECTED OUTPUT:
+  - A registration form with all input types and Submit and Reset buttons.
+
+CONCLUSION:
+  The experiment was performed successfully and the output was verified in the browser.
