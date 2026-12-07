@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOKHAVEN - Online Bookstore</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #F4EBDD;
+            color: #665B4A;
+            overflow-x: hidden;
+        }
+
+        /* Keep everything strictly inside page borders */
+        .container {
+            width: 100%;
+            max-width: 100%;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .row > * {
+            min-width: 0;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: #202020;
+            padding: 8px 0;
+        }
+
+        .navbar-brand {
+            color: #B69A5B !important;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-size: 13px;
+            margin-left: 12px;
+        }
+
+        .nav-link:hover {
+            color: #B69A5B !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #292929;
+            color: white;
+            padding: 15px 0;
+        }
+
+        .hero h1 {
+            color: #D0B477;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .hero p {
+            color: #E8E0D2;
+            line-height: 1.45;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid #B69A5B;
+            border-radius: 5px;
+        }
+
+        .gold-btn {
+            display: inline-block;
+            background-color: #B69A5B;
+            color: #202020;
+            padding: 8px 18px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12.5px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .gold-btn:hover {
+            background-color: #D0B477;
+            color: #202020;
+        }
+
+        /* Full-Width Section Header Bar */
+        .section {
+            padding: 12px 0;
+        }
+
+        .section-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background-color: #E9DDC9;
+            border: 1px solid #D8C7AE;
+            border-left: 5px solid #B69A5B;
+            border-right: 5px solid #B69A5B;
+            padding: 8px 14px;
+            border-radius: 4px;
+            margin-bottom: 11px;
+            break-inside: avoid;
+        }
+
+        .section-header-bar > * {
+            min-width: 0;
+        }
+
+        .section-header-bar h2 {
+            color: #202020;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .section-header-bar span {
+            color: #665B4A;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Introduction */
+        .intro-text {
+            font-size: 12.5px;
+            line-height: 1.45;
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+
+        .intro-highlights {
+            background-color: #292929;
+            color: #E8E0D2;
+            border-radius: 4px;
+            padding: 7px 12px;
+            font-size: 11.5px;
+            text-align: center;
+        }
+
+        .intro-highlights strong {
+            color: #D0B477;
+        }
+
+        /* Categories */
+        .category-box {
+            background-color: #292929;
+            color: white;
+            padding: 10px 8px;
+            text-align: center;
+            height: 100%;
+            border-bottom: 3px solid #B69A5B;
+            border-radius: 5px;
+            break-inside: avoid;
+        }
+
+        .category-box h5 {
+            color: #D0B477;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .category-box p {
+            color: #E8E0D2;
+            font-size: 11.5px;
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        /* Book Cards */
+        .book-card {
+            background-color: white;
+            border: 1px solid #E0D4C0;
+            border-radius: 5px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            break-inside: avoid;
+        }
+
+        .book-card img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+        }
+
+        .book-details {
+            padding: 8px 10px;
+            flex-grow: 1;
+        }
+
+        .book-details h5 {
+            color: #202020;
+            font-weight: bold;
+            font-size: 13.5px;
+            margin-bottom: 3px;
+        }
+
+        .book-details p {
+            color: #806F59;
+            font-size: 11.5px;
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .price {
+            color: #9A7738;
+            font-size: 14.5px;
+            font-weight: bold;
+        }
+
+        .old-price {
+            color: #999;
+            font-size: 11px;
+            text-decoration: line-through;
+            margin-left: 4px;
+        }
+
+        /* Offer Section (Starts Page 2) */
+        .offer {
+            background-color: #202020;
+            color: white;
+            padding: 18px 0;
+            border-top: 4px solid #B69A5B;
+            border-bottom: 4px solid #B69A5B;
+            page-break-before: always;
+            break-before: page;
+            break-inside: avoid;
+        }
+
+        .offer h2 {
+            color: #D0B477;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .offer h4 {
+            color: #D0B477;
+            font-size: 17px;
+            margin: 5px 0;
+        }
+
+        .offer p {
+            color: #E8E0D2;
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .offer-side-card {
+            background-color: #292929;
+            border: 1px solid #B69A5B;
+            border-radius: 5px;
+            padding: 12px;
+            text-align: left;
+            height: 100%;
+        }
+
+        .offer-side-card h6 {
+            color: #D0B477;
+            font-size: 13.5px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .offer-side-card p {
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+
+        /* Page 2 Balanced Spacing (Eliminates Bottom Gap) */
+        .page-two-section {
+            padding: 15px 0;
+        }
+
+        .featured-img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            border: 3px solid #B69A5B;
+            border-radius: 5px;
+        }
+
+        .img-caption-box {
+            background-color: #E9DDC9;
+            border: 1px solid #D8C7AE;
+            border-left: 4px solid #B69A5B;
+            padding: 8px 10px;
+            margin-top: 8px;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+
+        .featured-content h3 {
+            color: #202020;
+            font-weight: bold;
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .featured-content p {
+            font-size: 12.5px;
+            line-height: 1.48;
+            margin-bottom: 8px;
+        }
+
+        .featured-action-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background-color: #E9DDC9;
+            border: 1px solid #D8C7AE;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .featured-action-bar span {
+            font-size: 12px;
+            color: #202020;
+            font-weight: bold;
+        }
+
+        /* Benefits */
+        .feature-box {
+            background-color: #E9DDC9;
+            border: 1px solid #D8C7AE;
+            padding: 14px 12px;
+            text-align: center;
+            height: 100%;
+            border-top: 3px solid #B69A5B;
+            border-radius: 5px;
+            break-inside: avoid;
+        }
+
+        .feature-box h5 {
+            color: #202020;
+            font-size: 14.5px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .feature-box p {
+            color: #665B4A;
+            font-size: 12px;
+            line-height: 1.42;
+            margin-bottom: 0;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background-color: #E9DDC9;
+            border-top: 2px solid #D8C7AE;
+            border-bottom: 2px solid #D8C7AE;
+            padding: 16px 0;
+            break-inside: avoid;
+        }
+
+        .newsletter input {
+            flex: 1 1 200px;
+            min-width: 0;
+            padding: 7px 10px;
+            border: 1px solid #B69A5B;
+            border-radius: 4px;
+            font-size: 12.5px;
+        }
+
+        .community-perk {
+            background-color: #F4EBDD;
+            border: 1px solid #D8C7AE;
+            border-left: 4px solid #B69A5B;
+            border-radius: 4px;
+            padding: 8px 10px;
+            font-size: 12px;
+            color: #202020;
+            height: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #202020;
+            color: white;
+            padding: 18px 0;
+            border-top: 3px solid #B69A5B;
+            break-inside: avoid;
+        }
+
+        footer h5 {
+            color: #D0B477;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        footer p {
+            color: #E8E0D2;
+            font-size: 12px;
+            line-height: 1.45;
+            margin-bottom: 4px;
+        }
+
+        footer a {
+            color: #E8E0D2;
+            text-decoration: none;
+        }
+
+        footer hr {
+            margin: 10px 0;
+            border-color: #B69A5B;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-dark">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center">
+            <a class="navbar-brand" href="#home">BOOKHAVEN</a>
+            <div class="d-flex flex-wrap">
+                <a class="nav-link" href="#home">Home</a>
+                <a class="nav-link" href="#categories">Categories</a>
+                <a class="nav-link" href="#books">Books</a>
+                <a class="nav-link" href="#offers">Offers</a>
+                <a class="nav-link" href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center g-3">
+                <div class="col-md-6">
+                    <h1>Every Book Opens A New World</h1>
+                    <p>
+                        Welcome to BOOKHAVEN, a place created for people who love reading and discovering new stories.
+                        Explore inspiring books, timeless classics, interesting novels and educational collections all in one place.
+                    </p>
+                    <a href="#books" class="gold-btn">Explore Books</a>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66" class="img-fluid" alt="Beautiful library">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="container section">
+        <div class="section-header-bar">
+            <h2>Welcome To BOOKHAVEN</h2>
+            <span>Curated Books • Timeless Classics • Everyday Learning</span>
+        </div>
+
+        <p class="intro-text">
+            A good book can take you to places you have never visited and introduce you to ideas you have never imagined.
+            At BOOKHAVEN, we bring together a wide selection of books for readers of every age and interest. From exciting
+            fictional stories to useful educational guides, find something meaningful to read and enjoy every single day.
+        </p>
+
+        <div class="row g-2 intro-highlights">
+            <div class="col-md-4"><strong>10,000+ Titles:</strong> Fiction, Science, History &amp; More</div>
+            <div class="col-md-4"><strong>Reader Curated:</strong> Handpicked Weekly Recommendations</div>
+            <div class="col-md-4"><strong>All Ages Welcome:</strong> Students, Professionals &amp; Book Lovers</div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="container section" id="categories">
+        <div class="section-header-bar">
+            <h2>Explore Our Categories</h2>
+            <span>8 Popular Genres — Discover Books According To Your Interests</span>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-6 col-md-3">
+                <div class="category-box">
+                    <h5>Fiction</h5>
+                    <p>Explore imaginative stories, novels and adventures.</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="category-box">
+                    <h5>Science</h5>
+                    <p>Discover scientific ideas, inventions and discoveries.</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="category-box">
+                    <h5>Biography</h5>
+                    <p>Read inspiring stories of successful personalities.</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="category-box">
+                    <h5>Education</h5>
+                    <p>Learn new subjects, concepts and useful skills.</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="category-box">
+                    <h5>Romance</h5>
+                    <p>Enjoy heartwarming stories and memorable characters.</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="category-box">
+                    <h5>Mystery</h5>
+                    <p>Discover thrilling stories filled with suspense.</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="category-box">
+                    <h5>History</h5>
+                    <p>Explore important events and stories from the past.</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="category-box">
+                    <h5>Self Growth</h5>
+                    <p>Find ideas for learning and personal development.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bestselling Books -->
+    <section class="container section" id="books">
+        <div class="section-header-bar">
+            <h2>Our Bestselling Books</h2>
+            <span>Top-Rated Selections For Every Book Lover</span>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-6 col-md-3">
+                <div class="book-card">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f" alt="Book collection">
+                    <div class="book-details">
+                        <h5>The Silent World</h5>
+                        <p>A beautiful story about friendship, courage and discovery.</p>
+                        <span class="price">Rs. 399</span>
+                        <span class="old-price">Rs. 499</span>
+                        <p class="mt-1 mb-0">Bestseller Collection</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="book-card">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Open book">
+                    <div class="book-details">
+                        <h5>Beyond The Stars</h5>
+                        <p>An exciting journey through dreams and endless possibilities.</p>
+                        <span class="price">Rs. 450</span>
+                        <span class="old-price">Rs. 550</span>
+                        <p class="mt-1 mb-0">Reader Favourite</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="book-card">
+                    <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc" alt="Books arranged on a table">
+                    <div class="book-details">
+                        <h5>Think Better</h5>
+                        <p>A practical guide to creativity, learning and personal growth.</p>
+                        <span class="price">Rs. 350</span>
+                        <span class="old-price">Rs. 420</span>
+                        <p class="mt-1 mb-0">Editor's Choice</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="book-card">
+                    <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353" alt="Reading a book">
+                    <div class="book-details">
+                        <h5>Little Moments</h5>
+                        <p>A collection of meaningful stories and everyday life lessons.</p>
+                        <span class="price">Rs. 299</span>
+                        <span class="old-price">Rs. 380</span>
+                        <p class="mt-1 mb-0">Popular Read</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offer -->
+    <section class="offer" id="offers">
+        <div class="container">
+            <div class="row align-items-center g-2 text-center">
+                <div class="col-md-3">
+                    <div class="offer-side-card">
+                        <h6>Bundle &amp; Save More</h6>
+                        <p>Pick any 3 books from our bestseller list and unlock extra seasonal savings at checkout.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h2>Special Reading Week</h2>
+                    <p>Celebrate your love for reading with exciting discounts on selected books and collections.</p>
+                    <h4>Enjoy Up To 30% OFF</h4>
+                    <p>Find your next favourite book at a special price.</p>
+                    <a href="#books" class="gold-btn">Shop Now</a>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="offer-side-card">
+                        <h6>Student &amp; Study Deals</h6>
+                        <p>Flat markdowns across educational guides, biographies, science, and world history titles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="container page-two-section">
+        <div class="section-header-bar">
+            <h2>Featured Collection</h2>
+            <span>Editor's Spotlight — Handpicked Novels &amp; Guides</span>
+        </div>
+
+        <div class="row align-items-center g-3">
+            <div class="col-md-5">
+                <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d" class="featured-img img-fluid" alt="Books arranged on shelves">
+                <div class="img-caption-box">
+                    <strong>Curated Shelf Highlight:</strong> Over 120 timeless classics &amp; contemporary bestsellers available now.
+                </div>
+            </div>
+
+            <div class="col-md-7 featured-content">
+                <h3>Stories Worth Remembering</h3>
+                <p>
+                    Books have the power to inspire, educate and entertain. Our featured collection brings together
+                    interesting novels, thoughtful biographies and informative reads for curious minds.
+                </p>
+                <p>
+                    Whether you enjoy peaceful evenings with a novel or discovering something new, BOOKHAVEN has a
+                    collection waiting for you. Explore carefully selected titles and make reading a part of your everyday routine.
+                </p>
+
+                <div class="featured-action-bar">
+                    <span>Hardcover Editions • Gift Sets • Study Companions</span>
+                    <a href="#books" class="gold-btn">View Collection</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="container page-two-section">
+        <div class="section-header-bar">
+            <h2>Why Choose BOOKHAVEN?</h2>
+            <span>Simple, Affordable &amp; Enjoyable Reading</span>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <h5>Wide Book Collection</h5>
+                    <p>
+                        Explore a wide range of fiction, science, history, educational and inspirational books
+                        for different reading interests.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <h5>Affordable Prices</h5>
+                    <p>
+                        Discover quality books at reasonable prices and enjoy special discounts on selected titles
+                        throughout the year.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <h5>Easy Shopping</h5>
+                    <p>
+                        Browse different categories, explore popular titles and find your next favourite book
+                        through a simple shopping experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="section-header-bar" style="background-color: #F4EBDD;">
+                <h2>Join Our Reading Community</h2>
+                <span>New Arrivals, Picks &amp; Member Offers</span>
+            </div>
+
+            <div class="row align-items-center g-2">
+                <div class="col-md-6">
+                    <form class="d-flex flex-wrap gap-2">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit" class="gold-btn">Subscribe</button>
+                    </form>
+                </div>
+                <div class="col-md-6">
+                    <div class="community-perk">
+                        <strong>Subscriber Perks:</strong> Weekly book digests, early seasonal sale access, and curated reading lists in your inbox.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <h5>BOOKHAVEN</h5>
+                    <p>
+                        A place where every book has a story and every reader discovers a new world.
+                        Explore, learn and enjoy reading with us.
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <p><a href="#home">Home</a> &nbsp;|&nbsp; <a href="#categories">Book Categories</a></p>
+                    <p><a href="#books">Bestsellers</a> &nbsp;|&nbsp; <a href="#offers">Special Offers</a></p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <p>Email: bookhaven@example.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                    <p>Customer Support: Monday to Saturday</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <p class="text-center mb-0">
+                Copyright 2026 BOOKHAVEN. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

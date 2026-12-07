@@ -167,7 +167,3 @@ footer li {
   padding-top: 14px;
 }
 
-/* Print: keep everything filled, no gaps */
-@media print {
-  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-}
